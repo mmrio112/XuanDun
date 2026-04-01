@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-center align-items-center">
+  <button (click)="activeModal.dismiss('closed')" [attr.aria-label]="'common.close' | translate" class="close button-close" data-dismiss="modal"
+          type="button">
+    <div class="close-modal-icon"></div>
+  </button>
+  <div class="card m-0 pt-2">
+    <div class="card-header bg-light bg-transparent d-flex justify-content-center align-items-center">
+      <img alt="玄盾" height="45" src="/assets/img/logo_UTMStack.svg" width="auto">
+    </div>
+    <div class="card-body  p-4 text-demo">
+      <p>
+        {{ 'common.demoAccessDeniedMessage' | translate }}
+      </p>
+      <a class="mt-3" href="https://www.utmstack.com/contact-us-advanced" target="_blank">
+        https://www.utmstack.com/contact-us-advanced</a>
+      <div class="d-flex justify-content-end pt-3">
+        <button (click)="activeModal.close()" class="btn utm-button utm-button-primary">
+          {{ 'common.ok' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

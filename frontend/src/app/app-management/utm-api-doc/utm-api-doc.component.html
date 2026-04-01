@@ -1,0 +1,22 @@
+<div class="card w-100 h-100 utm-api-doc">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h6 class="card-title mb-0 text-uppercase label-header">
+      {{ 'appManagement.about.pageTitle' | translate }}
+    </h6>
+    <div class="align-items-center">
+      <p class="sw-info">
+        {{ 'common.version' | translate }}:
+        <app-utm-version-info [version]="versionInfo"></app-utm-version-info>
+      </p>
+    </div>
+  </div>
+  <div class="card-body">
+    <h6 class="font-weight-light">{{ 'appManagement.about.documentationTitle' | translate }}</h6>
+    <p class="font-size-lg" [innerHTML]="'appManagement.about.documentationBody' | translate"></p>
+
+    <h6 class="font-weight-light mt-3">{{ 'appManagement.about.apiDocumentationTitle' | translate }}</h6>
+    <p class="font-size-lg" [innerHTML]="'appManagement.about.apiDocumentationBody' | translate"></p><br>
+  </div>
+</div>
+
+

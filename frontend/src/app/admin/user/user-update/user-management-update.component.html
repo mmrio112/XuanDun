@@ -1,0 +1,118 @@
+<app-utm-modal-header [name]="user.id ? ('userManagement.editTitle' | translate) : ('userManagement.createTitle' | translate)"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <form #editForm="ngForm" (ngSubmit)="save()" class="form-user" name="editForm" novalidate role="form">
+    <div class="form-group">
+      <label class="form-control-label">{{ 'userManagement.login' | translate }}</label>
+      <input #loginInput="ngModel" [(ngModel)]="user.login" class="form-control" maxlength="50"
+             minlength="1" name="login" pattern="^[_.@A-Za-z0-9-]*$" required
+             type="text">
+
+      <div *ngIf="loginInput.dirty && loginInput.invalid">
+        <small *ngIf="loginInput.errors.required"
+               class="form-text text-danger">
+          {{ 'validation.required' | translate }}
+        </small>
+
+        <small *ngIf="loginInput.errors.minlength"
+               class="form-text text-danger">
+          {{ 'validation.minLength' | translate:{value: 1} }}
+        </small>
+
+        <small *ngIf="loginInput.errors.maxlength"
+               class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 50} }}
+        </small>
+
+        <small *ngIf="loginInput.errors.pattern"
+               class="form-text text-danger">
+          {{ 'validation.loginPattern' | translate }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-control-label">{{ 'userManagement.firstName' | translate }}</label>
+      <input #firstNameInput="ngModel" [(ngModel)]="user.firstName" class="form-control" maxlength="50"
+             name="firstName" type="text">
+
+      <div *ngIf="firstNameInput.dirty && firstNameInput.invalid">
+        <small *ngIf="firstNameInput.errors.maxlength"
+               class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 50} }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{ 'userManagement.lastName' | translate }}</label>
+      <input #lastNameInput="ngModel" [(ngModel)]="user.lastName" class="form-control" maxlength="50"
+             name="lastName" type="text">
+
+      <div *ngIf="lastNameInput.dirty && lastNameInput.invalid">
+        <small *ngIf="lastNameInput.errors.maxlength"
+               class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 50} }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-control-label">{{ 'userManagement.email' | translate }}</label>
+      <input #emailInput="ngModel" [(ngModel)]="user.email" class="form-control" email
+             maxlength="254" minlength="5" name="email" required type="email">
+
+      <div *ngIf="emailInput.dirty && emailInput.invalid">
+        <small *ngIf="emailInput.errors.required"
+               class="form-text text-danger">
+          {{ 'validation.required' | translate }}
+        </small>
+
+        <small *ngIf="emailInput.errors.maxlength"
+               class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 254} }}
+        </small>
+
+        <small *ngIf="emailInput.errors.minlength"
+               class="form-text text-danger">
+          {{ 'validation.minLength' | translate:{value: 5} }}
+        </small>
+
+        <small *ngIf="emailInput.errors.email"
+               class="form-text text-danger">
+          {{ 'validation.email' | translate }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-control-label" for="langKey">{{ 'common.language' | translate }}</label>
+      <select [(ngModel)]="user.langKey" class="form-control" id="langKey" name="langKey" required>
+        <option *ngFor="let language of languages" [ngValue]="language.value">
+          {{ language.label | translate }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="profile">{{ 'userManagement.role' | translate }}</label>
+      <select [(ngModel)]="user.authorities" required class="form-control" id="profile" multiple name="authority">
+        <option *ngFor="let authority of authorities" [value]="authority">{{authority}}</option>
+      </select>
+      <small *ngIf="user.authorities && user.authorities.length === 0"
+             class="form-text text-danger">
+        {{ 'validation.roleRequired' | translate }}
+      </small>
+    </div>
+
+  </form>
+  <div class="button-container d-flex justify-content-end mt-4">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="save()"
+            [disabled]="!editForm.valid"
+            class="btn utm-button utm-button-primary
+             d-flex justify-content-center
+              align-items-center">
+      <i [ngClass]="isSaving?'icon-spinner2 spinner':'icon-user-plus'">
+      </i>&nbsp;
+      {{ user.id ? ('userManagement.editTitle' | translate) : ('userManagement.createTitle' | translate) }}
+    </button>
+  </div>
+</div>

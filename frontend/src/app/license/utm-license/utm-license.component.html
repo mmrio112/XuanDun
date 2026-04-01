@@ -1,0 +1,71 @@
+<div class="card w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h6 class="card-title mb-0 text-uppercase label-header">
+      {{ 'license.title' | translate }}
+    </h6>
+  </div>
+
+  <div class="card-body w-100">
+    <div *ngIf="!client"
+         class="w-100 h-100 d-flex justify-content-center align-items-center chart-fixed-height">
+      <app-utm-spinner label="license.loadingInformation"></app-utm-spinner>
+    </div>
+    <div *ngIf="client" class=" w-100 h-100">
+      <div class="d-flex justify-content-start align-items-center w-100 licence-inf">
+        <span class="font-weight-semibold client-field">
+           {{ 'license.name' | translate }}:
+         </span>
+        <p>{{client.clientName}}</p>
+      </div>
+      <div class="d-flex justify-content-start align-items-center w-100 licence-inf">
+        <span class="font-weight-semibold client-field">
+           {{ 'license.email' | translate }}:
+         </span>
+        <p>{{client.clientMail}}</p>
+      </div>
+      <div class="d-flex justify-content-start align-items-center w-100 licence-inf">
+        <span class="font-weight-semibold client-field">
+           {{ 'license.licenseId' | translate }}:
+         </span>
+        <p>{{client.clientLicenceId}}</p>
+      </div>
+      <div class="d-flex justify-content-start align-items-center w-100 licence-inf">
+        <span class="font-weight-semibold client-field">
+           {{ 'license.activation' | translate }}:
+         </span>
+        <p [innerHTML]="client.clientLicenceVerified ?
+            ('license.enterpriseActiveHtml' | translate)
+          : ('license.freeActiveHtml' | translate)"
+           class="span-small-icon"></p>
+      </div>
+      <div class="d-flex justify-content-start align-items-center w-100 licence-inf">
+        <span class="font-weight-semibold client-field">
+           {{ 'license.expire' | translate }}:
+         </span>
+        <p>{{client.clientLicenceExpire | date:'medium':'UTC'}}</p>
+      </div>
+
+      <div *ngIf="!client.clientLicenceVerified" class="w-100">
+        <h6 class="card-title mt-5 text-uppercase label-header">
+          {{ 'license.buyLicense' | translate }}
+        </h6>
+        <p class="mt-2">
+          {{ 'license.buyDescriptionPrefix' | translate }}
+          <a class="font-size-base text-primary cursor-pointer font-weight-semibold"
+             href="https://utmstack.com/pricing/"
+             target="_blank">{{ 'license.buyDescriptionLinkText' | translate }}</a>
+          {{ 'license.buyDescriptionSuffix' | translate }}
+
+        </p>
+        <div (click)="showActivateModal()"
+             class="d-flex justify-content-start align-items-center text-primary mt-2 span-small-icon cursor-pointer">
+          <i class="icon-key mr-2"></i> {{ 'common.activate' | translate }}
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+

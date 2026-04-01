@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${subject}">合规报告投递</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link rel="shortcut icon" th:href="@{|${baseUrl}/favicon.ico|}"/>
+</head>
+<body>
+<p th:text="${content}">
+</p>
+<br/>
+<p>
+    <span th:text="#{email.regards}">祝好，</span>
+    <br/>
+    <em th:text="#{email.signature}">UtmStack 团队。</em>
+</p>
+</body>
+</html>

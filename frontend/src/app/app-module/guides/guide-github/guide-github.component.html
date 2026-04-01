@@ -1,0 +1,62 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.prettyNames.GITHUB' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <h6 class="font-weight-semibold mb-3">
+      <span [innerHTML]="'appModule.guides.github.intro' | translate"></span>
+    </h6>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.github.steps.step1' | translate"></span>
+          <img [attr.alt]="'appModule.guides.github.imageAlt' | translate" class="step-img"
+               height="auto" src="../../../../assets/img/guides/github/webhook.png"
+               width="800">
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.github.steps.step2' | translate"></span>
+        </p>
+        <h6 class="font-weight-semibold mb-3 mt-3">{{ 'appModule.guides.github.setupTitle' | translate }}</h6>
+        <div class="d-flex flex-column">
+          <label class="font-weight-semibold mb-1">{{ 'appModule.guides.github.labels.payloadUrl' | translate }}</label>
+          <code>https://{{instance}}:8080/v1/github-webhook</code>
+
+          <label class="font-weight-semibold mb-1 mt-2">{{ 'appModule.guides.github.labels.contentType' | translate }}</label>
+          <code>application/json</code>
+
+          <label class="font-weight-semibold mb-1 mt-2">{{ 'appModule.guides.github.labels.secret' | translate }}</label>
+          <p>
+            <span [innerHTML]="'appModule.guides.github.secretPrefix' | translate"></span>
+            <a class="text-primary font-weight-semibold font-size-base"
+               routerLink="/app-management/settings/connection-key">{{ 'appModule.guides.github.secretLink' | translate }}</a>
+            <span [innerHTML]="'appModule.guides.github.secretSuffix' | translate"></span>
+          </p>
+
+        </div>
+
+        <img [attr.alt]="'appModule.guides.github.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/github/github-webhook.png"
+             width="800">
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">3</span>
+          {{ 'appModule.guides.shared.activateFeatures' | translate }}
+        </p>
+        <app-app-module-activate-button [module]="module.GITHUB"
+                                        [type]="'integration'" class="mt-3"
+                                        [serverId]="serverId">
+        </app-app-module-activate-button>
+      </li>
+    </ol>
+  </div>
+</div>
+
+

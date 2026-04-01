@@ -1,0 +1,18 @@
+<app-utm-modal-header [name]="'compliance.deleteScheduleTitle'" class="w-100" type="delete"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <span>{{ 'compliance.deleteScheduleWarning' | translate }}</span>
+  <h6>
+    {{ 'compliance.deleteScheduleConfirm' | translate:{name: complianceSchedule.compliance.associatedDashboard.name} }}
+  </h6>
+  <div class="button-container d-flex justify-content-end mt-4">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="deleteDashboard()"
+            class="btn utm-button utm-button-danger">
+      <i class="icon-database-remove"></i>&nbsp;
+      {{ 'common.delete' | translate }}
+    </button>
+  </div>
+</div>

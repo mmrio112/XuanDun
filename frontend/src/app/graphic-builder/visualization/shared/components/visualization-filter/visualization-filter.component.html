@@ -1,0 +1,46 @@
+<div class="filter-container p-2 d-flex flex-column h-100 justify-content-start">
+  <app-utm-search-input (searchFor)="onSearchFor($event)"
+                        [placeholder]="'common.searchVisualizations' | translate"></app-utm-search-input>
+
+  <div class="d-flex flex-column flex-grow-1 mt-3">
+    <label class="pb-1" for="id">{{ 'common.chartType' | translate }}</label>
+    <ng-select (change)="visFilterChange.emit(filter)"
+               [(ngModel)]="filter['chartType.equals']"
+               [clearable]="true"
+               [items]="charts"
+               [loadingText]="'common.loadingChartType' | translate"
+               [loading]="!charts"
+               bindLabel="name"
+               bindValue="type"
+               id="id">
+      <ng-template ng-label-tmp let-item="item">
+        {{ item?.name | translate }}
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        {{ item?.name | translate }}
+      </ng-template>
+    </ng-select>
+  </div>
+  <div class="d-flex flex-column flex-grow-1 mt-3">
+    <label class="pb-1" for="id">{{ 'common.source' | translate }}</label>
+    <ng-select (change)="visFilterChange.emit(filter)"
+               [(ngModel)]="filter['idPattern.equals']"
+               [clearable]="true"
+               [items]="patterns"
+               bindLabel="pattern"
+               bindValue="id"
+               id="indexPatters">
+    </ng-select>
+  </div>
+  <div class="form-group mt-3">
+    <label class="pb-1">{{ 'common.created' | translate }}</label>
+    <app-filter-time (timeFilterChange)="searchByCreation($event)" [emitAtStart]="false"
+                     [hasAll]="true"></app-filter-time>
+  </div>
+
+  <div class="form-group">
+    <label class="pb-1">{{ 'common.lastModification' | translate }}</label>
+    <app-filter-time (timeFilterChange)="searchByLastModification($event)" [emitAtStart]="false"
+                     [hasAll]="true"></app-filter-time>
+  </div>
+</div>

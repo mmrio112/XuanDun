@@ -1,0 +1,40 @@
+<fieldset [formGroup]="formGroup" class="form-fieldset references-container border p-3">
+  <legend>
+    <label>{{ 'common.references' | translate }}:</label>
+    <span class="span-small-icon ml-2">
+              <i (click)="addReference()" class="icon-plus2 mr-1 cursor-pointer"
+                 [ngbTooltip]="'ruleManagement.form.addReference' | translate">
+              </i>
+            </span>
+  </legend>
+  <div [formArrayName]="'references'" *ngFor="let reference of references.controls; let i = index"
+       class="form-group">
+    <label> {{ ('common.reference' | translate) + ' ' + (i + 1) }}</label>
+    <div class="input-group">
+      <input [formControlName]="i"
+             [ngClass]="{'is-invalid': reference.invalid && reference.touched}"
+             class="form-control"
+             type="text">
+      <div style="height: 36px" class="input-group-append">
+        <button (click)="removeReference(i)"
+                [disabled]="references.length === 1"
+                class="btn btn-danger btn-close text-white"
+                type="button">
+          <span class="icon-trash text-white"></span>
+        </button>
+      </div>
+      <div *ngIf="reference.errors?.required && reference.touched"
+           class="invalid-feedback">
+        {{ 'validation.required' | translate:{field: ('common.reference' | translate)} }}
+      </div>
+      <div *ngIf="reference.errors?.invalidUrl && reference.touched"
+           class="invalid-feedback">
+        {{ 'validation.invalidUrl' | translate }}
+      </div>
+    </div>
+  </div>
+  <div *ngIf="references.errors?.required && references.touched"
+       class="invalid-feedback d-block">
+    {{ 'validation.atLeastOneReferenceRequired' | translate }}
+  </div>
+</fieldset>

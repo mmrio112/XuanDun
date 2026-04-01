@@ -1,0 +1,82 @@
+<app-utm-modal-header [name]="'incidentResponse.actionTerminal.title'"></app-utm-modal-header>
+<div class="container-fluid p-3 pt-3">
+  <div class="alert alert-warning alert-styled-right mb-4 mt-3 alert-dismissible">
+    <span class="font-weight-semibold">{{ 'incidentManagement.command.warningTitle' | translate }} </span>
+    <span>{{ 'incidentResponse.actionTerminal.warningMessage' | translate }}</span>
+  </div>
+
+  <form [formGroup]="form">
+    <div class="row">
+      <div class="col-6">
+        <div class="form-group">
+          <label for="name">{{ 'incidentResponse.actionTerminal.actionLabel' | translate }}:</label>
+          <input [ngClass]="{'is-invalid': form.get('title').invalid && form.get('title').touched}"
+                 class="form-control" formControlName="title" id="title"
+                 type="text">
+          <div *ngIf="form.get('title').invalid && form.get('title').touched" class="invalid-feedback">
+            <div *ngIf="form.get('title').errors['required']">{{ 'incidentResponse.actionTerminal.actionRequired' | translate }}</div>
+            <div *ngIf="form.get('title').errors['minlength']">{{ 'incidentResponse.actionTerminal.actionMinLength' | translate }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="form-group">
+          <label for="category">{{ 'incidentResponse.actionTerminal.descriptionLabel' | translate }}:</label>
+          <input [ngClass]="{'is-invalid': form.get('description').invalid && form.get('description').touched}"
+                 class="form-control" formControlName="description" id="description"
+                 type="text">
+          <div *ngIf="form.get('description').invalid && form.get('description').touched" class="invalid-feedback">
+            <div *ngIf="form.get('description').errors['required']">{{ 'incidentResponse.actionTerminal.descriptionRequired' | translate }}</div>
+            <div *ngIf="form.get('description').errors['minlength']">{{ 'incidentResponse.actionTerminal.descriptionMinLength' | translate }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <span class="font-size-lg mb-2">
+    <i class="icon-keyboard"></i> {{ 'common.pressTabAutomationVariables' | translate }}
+  </span>
+  <div class="window mb-3">
+    <div class="terminal">
+      <div class="d-flex justify-content-start align-items-start">
+          <span class="console-info"
+                [ngbPopover]="colContent" #autocomplete [autoClose]="true" triggers="manual" #p=ngbPopover
+                [popoverClass]="'popover-450'"
+                container="body" placement="left">
+            $
+          </span>
+        <textarea formControlName="command" (keydown.tab)="p.open()"
+                  #area
+                  class="command ml-2"
+                  rows="10"
+                  [placeholder]="'common.enterCommandHere' | translate">
+        </textarea>
+      </div>
+
+      <ng-template #colContent>
+        <app-incident-variable-select
+          (variableSelected)="insertVariablePlaceholder($event)"></app-incident-variable-select>
+
+        <h6 class="font-weight-semibold mt-3 mb-2">{{ 'incidentResponse.actionTerminal.alertFields' | translate }}</h6>
+        <ul class="w-100">
+          <li *ngFor="let field of alertFields"
+              (click)="insertFieldPlaceholder(field.field); p.close(); area.focus()"
+              class="cursor-pointer font-size-base d-flex justify-content-between align-items-center mb-1">
+            {{ field.label | translate }} <code>$({{ field.field }})</code>
+          </li>
+        </ul>
+      </ng-template>
+
+    </div>
+  </div>
+
+  <div class="button-container d-flex justify-content-end mt-auto pt-3 w-100">
+    <button (click)="close()" class="btn utm-button utm-button-outline-primary ng-star-inserted">
+     {{ 'common.cancel' | translate }}
+    </button>
+
+    <button [disabled]="!form.valid" (click)="create()" class="btn utm-button utm-button-primary ml-2 ng-star-inserted">
+      {{ 'common.save' | translate }}
+    </button>
+  </div>
+  </form>
+</div>

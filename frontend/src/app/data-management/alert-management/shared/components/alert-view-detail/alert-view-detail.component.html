@@ -1,0 +1,211 @@
+<div *ngIf="alert" class="d-flex flex-column p-3 h-100">
+  <ul class="nav nav-tabs justify-content-start mt-1">
+    <li (click)="view=alertDetailTabEnum.DETAIL" class="nav-item cursor-pointer">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.DETAIL}" class="nav-link">
+        <i class="icon-shield-notice mr-1"></i> {{ 'alert.detail.tab.detail' | translate }} </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.SOC_AI;" class="nav-item cursor-pointer"
+        *ngIf="socAi">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.SOC_AI}" class="nav-link">
+        <i class="icon-zoomin3 mr-1"></i> {{ 'alert.detail.tab.socAi' | translate }}
+      </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.LAST_LOG; viewLastLog()" class="nav-item cursor-pointer"
+        *ngIf="countRelatedEvents>0">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.LAST_LOG}" class="nav-link">
+        <i class="icon-database-time2 mr-1"></i> {{ 'alert.detail.tab.eventsRelated' | translate }}
+      </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.INCIDENT;" class="nav-item cursor-pointer"
+        *ngIf=" isIncident()">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.INCIDENT}" class="nav-link">
+        <i class="icon-target2 mr-1"></i> {{ 'alert.detail.tab.incidentDetail' | translate }}
+      </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.MAP" class="nav-item cursor-pointer" *ngIf="showMap()">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.MAP}" class="nav-link">
+        <i class="icon-map5 mr-1"></i> {{ 'alert.detail.tab.viewOnMap' | translate }} </a>
+    </li>
+    <li *ngIf="alert.hasChildren" (click)="view=alertDetailTabEnum.ECHOES" class="nav-item cursor-pointer">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.ECHOES}" class="nav-link relative">
+        <i class="icon-database mr-1"></i> {{ 'alert.detail.tab.echoes' | translate }} <small class="badge-pill absolute top-0 end-0 badge badge-primary">{{alert.echoes}}</small> </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.HISTORY" class="nav-item cursor-pointer">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.HISTORY}" class="nav-link">
+        <i class="icon-history mr-1"></i> {{ 'alert.detail.tab.history' | translate }} </a>
+    </li>
+    <li (click)="view=alertDetailTabEnum.TAGS" class="nav-item cursor-pointer" *ngIf="relatedTagsRules">
+      <a [ngClass]="{'active':view===alertDetailTabEnum.TAGS}" class="nav-link">
+        <i class="icon-price-tags2 mr-1"></i> {{ 'alert.detail.tab.rulesApplied' | translate }} </a>
+    </li>
+    <li class="nav-item cursor-pointer btn-tab">
+      <!--<button (click)="navigateToEvents()" *ngIf="countRelatedEvents>0" class="btn utm-button utm-button-primary ml-2">
+              <i class="icon-eye8 mr-1"></i> 查看相关日志
+      </button>-->
+    </li>
+  </ul>
+
+
+  <div class="w-100" *ngIf="view === alertDetailTabEnum.DETAIL">
+    <app-alert-description [alert]="alert"></app-alert-description>
+    <app-alert-severity-description [alert]="alert"></app-alert-severity-description>
+    <app-alert-category *ngIf="alert" [alert]="alert"></app-alert-category>
+    <app-alert-proposed-solution (docSolutionCreated)="refreshData.emit(true)" [alert]="alert"
+                                 class="w-100">
+    </app-alert-proposed-solution>
+
+    <div *ngIf="reference.length>0" class="w-100 mt-2 d-flex flex-column">
+      <span class="font-weight-semibold">{{ reference.length > 1 ? ('alert.detail.references' | translate) : ('alert.detail.reference' | translate) }}:</span>
+      <a *ngFor="let ref of reference, let index=index;" [href]="ref" class="font-weight-light text-blue-800"
+         target="_blank">{{(index + 1) + '. ' + ref}}</a>
+    </div>
+
+    <div class="utm-box mt-4 p-3 border-1 border-blue-800 position-relative flex-grow-1">
+     <span class="p-1 utm-box-label">
+          {{ 'alert.detail.boxTitle' | translate }}
+     </span>
+      <div *ngIf="hideEmptyField && alert.name !== ''" class="alert-details w-100 d-flex justify-content-start align-items-center mb-2">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.rule' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(ALERT_NAME)"></app-data-field-render>
+      </div>
+      <div *ngIf="hideEmptyField && alert.id !== ''" class="alert-details w-100 d-flex justify-content-start mb-2">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.id' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(CASE_ID_FIELD)"></app-data-field-render>
+        <app-alert-logs-related-action [logs]="logs" [template]="'span'"></app-alert-logs-related-action>
+      </div>
+      <div class="alert-details w-100 d-flex justify-content-start  align-items-center mb-2">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.status' | translate }}</span>&nbsp;
+        <app-alert-status (statusChange)="refreshData.emit(true)"
+                          [alert]="alert"
+                          [dataType]="dataType"
+                          [showDrop]="true"
+                          [statusField]="STATUS_FIELD">
+        </app-alert-status>
+
+      </div>
+      <!--<div class="w-100 alert-status-change">
+        <app-alert-view-last-change [action]="alertActionEnum.STATUS"
+                                    [alert]="alert"></app-alert-view-last-change>
+      </div>-->
+
+      <div *ngIf="!hideEmptyField || (hideEmptyField && alert.severityLabel !== '')" class="alert-details w-100 d-flex justify-content-start align-items-start mb-2 mt-2">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.severity' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(SEVERITY_FIELD)"></app-data-field-render>
+      </div>
+      <div class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.comment' | translate }}</span>&nbsp;
+        <app-alert-apply-note (applyNote)="refreshData.emit(true);" [alert]="alert"
+                              [showNote]="true"></app-alert-apply-note>
+      </div>
+      <div *ngIf="!isEcho" class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.tags' | translate }}</span>&nbsp;
+        <app-alert-tags-apply (applyTagsEvent)="onApplyTags($event)"
+                              [alert]="alert"
+                              [tags]="tags"
+                              [showTagsLabel]="true"></app-alert-tags-apply>
+      </div>
+      <div *ngIf="isIgnoredAlert()" class="alert-details w-100 d-flex justify-content-start mb-2">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.observation' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(OBSERVATION_FIELD)"></app-data-field-render>
+      </div>
+      <div *ngIf="!hideEmptyField || (hideEmptyField && alert.category !== '')" class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.category' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(CATEGORY_FIELD)"></app-data-field-render>
+      </div>
+      <!--    <div class="alert-details w-100 d-flex justify-content-start mb-2 ">-->
+      <!--      <span class="text-blue-800 font-weight-light has-minimum-width">Method:</span>&nbsp;-->
+      <!--      <app-data-field-render [field]="getFieldByName(METHOD_FIELD)" [data]="alert"></app-data-field-render>-->
+      <!--    </div>-->
+      <div *ngIf="!hideEmptyField || (hideEmptyField && alert.dataSource !== '')" class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.dataSource' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(SENSOR_FIELD)"></app-data-field-render>
+      </div>
+      <!--<div *ngIf="!hideEmptyField || (hideEmptyField && alert.protocol !== '')"  class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'common.protocol' | translate }}:</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(PROTOCOL_FIELD)"></app-data-field-render>
+      </div>-->
+      <div  *ngIf="!hideEmptyField || (hideEmptyField && alert.timestamp)" class="alert-details w-100 d-flex justify-content-start align-items-center mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.date' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(TIMESTAMP_FIELD)"></app-data-field-render>
+      </div>
+      <div  *ngIf="!hideEmptyField || (hideEmptyField && alert.dataType !== '')" class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.dataType' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(GENERATED_BY_FIELD)"></app-data-field-render>
+      </div>
+      <div  *ngIf="!hideEmptyField || (hideEmptyField && alert.impact )" class="alert-details w-100 d-flex justify-content-start">
+        <app-data-field-render [data]="alert" [field]="getFieldByName(IMPACT_FIELD)"></app-data-field-render>
+      </div>
+      <div  *ngIf="!hideEmptyField || (hideEmptyField && alert.technique !== '')" class="alert-details w-100 d-flex justify-content-start mb-2 ">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.technique' | translate }}</span>&nbsp;
+        <app-data-field-render [data]="alert" [field]="getFieldByName(ALERT_TECHNIQUE_FIELD)"></app-data-field-render>
+      </div>
+      <div *ngIf="!hideEmptyField || (hideEmptyField && !hideLastChange)" class="alert-details w-100 d-flex justify-content-start mb-2 align-items-start">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'alert.detail.lastChange' | translate }}</span>
+        <app-alert-view-last-change [action]="null"
+                                    [alert]="alert"
+                                    (emptyValue)="hideLastChange = $event"
+                                    class=""></app-alert-view-last-change>
+      </div>
+      <div *ngIf="alert.dataSource && (!hideEmptyField || (hideEmptyField && !incidentResponse))"
+           class="alert-details w-100 d-flex justify-content-start mb-2 align-items-start">
+        <span class="text-blue-800 font-weight-light has-minimum-width mr-2">{{ 'alert.detail.incidentResponse' | translate }}</span>&nbsp;
+        <app-utm-console-check [hostname]="alert.dataSource"
+                               (emptyValue)="incidentResponse = $event"
+                               [websocketCommand]="commandJustification"></app-utm-console-check>
+      </div>
+
+    </div>
+
+
+    <div class="d-flex w-100 gap-1 justify-content-between mb-3">
+      <app-alert-host-detail *ngIf="!isEmpty(alert.target)" [alert]="alert" type="target" [hideEmptyField] = true class="w-45"></app-alert-host-detail>
+      <app-alert-host-detail  [alert]="alert" type="adversary" [hideEmptyField] = true class="w-45"></app-alert-host-detail>
+    </div>
+  </div>
+
+  <div class="mt-3" *ngIf="view === alertDetailTabEnum.INCIDENT && isIncident()">
+    <app-alert-incident-detail [alert]="alert"></app-alert-incident-detail>
+  </div>
+
+  <div class="d-flex flex-column w-100 mt-3 h-100 m-h-0" *ngIf="view === alertDetailTabEnum.LAST_LOG">
+    <div class="h-100 m-h-0" *ngIf="!fullScreen && countRelatedEvents > 0">
+      <!--<div class="full-log mt-2">
+          <app-analyzer-table-view *ngIf="log; else loadingLastLog"
+                                   [rowDocument]="log"></app-analyzer-table-view>
+        <ng-template #loadingLastLog>
+          <div class="d-flex has-fixed-height w-100 justify-content-center align-items-center">
+            <span class="m-4 text-blue-800">
+              <i class="icon-spinner2 spinner"></i>
+              {{ 'alert.fullDetail.loadingLastLog' | translate }}
+            </span>
+          </div>
+        </ng-template>
+        <ng-container *ngIf="isEmptyResponse()">
+          <div class="d-flex has-fixed-height w-100 justify-content-center align-items-center">
+            <app-no-data-found></app-no-data-found>
+          </div>
+        </ng-container>
+      </div>-->
+      <app-alert-events-related [events]="logs"></app-alert-events-related>
+    </div>
+  </div>
+  <div class="w-100 mt-3" *ngIf="view === alertDetailTabEnum.HISTORY">
+    <app-alert-history [alert]="alert"></app-alert-history>
+  </div>
+
+  <div class="d-flex flex-column w-100 mt-3 h-100 m-h-0" *ngIf="view === alertDetailTabEnum.ECHOES && alert.hasChildren">
+    <app-alert-echoes [alert]="alert"></app-alert-echoes>
+  </div>
+
+  <div class="w-100 mt-3" *ngIf="view === alertDetailTabEnum.SOC_AI">
+    <app-alert-soc-ai [alertID]="alert.id" [socAiActive]="socAi"></app-alert-soc-ai>
+  </div>
+
+  <div class="w-100 mt-3" *ngIf="view=== alertDetailTabEnum.TAGS && relatedTagsRules">
+    <app-alert-rule-tag-related [tagsId]="relatedTagsRules"></app-alert-rule-tag-related>
+  </div>
+
+  <div class="w-100 mt-3" *ngIf="view === alertDetailTabEnum.MAP && showMap()">
+    <app-alert-map-location [alert]="alert"></app-alert-map-location>
+  </div>
+</div>

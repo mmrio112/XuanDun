@@ -1,0 +1,143 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.prettyNames.O365' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <h6 class="font-weight-semibold mb-3">
+      <span [innerHTML]="'appModule.guides.office365.intro' | translate"></span>
+    </h6>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step1' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-portal.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step2' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-app-registration.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step3' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-register-app.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step4' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-certificate-secret.png">
+      </li>
+
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step5' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-api-permission.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step6' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-api-permission-request.png">
+        <div class="alert alert-info alert-styled-right mt-3">
+          <span [innerHTML]="'appModule.guides.office365.steps.step6Notice' | translate"></span>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step7' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-activity-feed.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step8' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-delegated-permission.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step9' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img"
+             src="../../../../assets/img/guides/office365/o365-app-permission.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step10' | translate"></span>
+        </p>
+
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step11' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img mt-3"
+             src="../../../../assets/img/guides/office365/o365-auditing-banner.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">12</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step12' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">13</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step13' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.office365.imageAlt' | translate" class="step-img mt-3"
+             src="../../../../assets/img/guides/office365/o365-overview-client.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">14</span>
+          <span [innerHTML]="'appModule.guides.office365.steps.step14' | translate"></span>
+        </p>
+        <div class="row mt-3">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <app-int-generic-group-config [moduleId]="integrationId"
+                                          (configValidChange)="configValidChange($event)"
+                                          [serverId]="serverId"></app-int-generic-group-config>
+          </div>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">15</span>
+          {{ 'appModule.guides.shared.activateFeatures' | translate }}
+        </p>
+        <app-app-module-activate-button [module]="module.O365" [type]="'integration'"
+                                        [disabled]="configValidity"
+                                        [serverId]="serverId"
+                                        class="mt-3">
+        </app-app-module-activate-button>
+      </li>
+    </ol>
+  </div>
+</div>

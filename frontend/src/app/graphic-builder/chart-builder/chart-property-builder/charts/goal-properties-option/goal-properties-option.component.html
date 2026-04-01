@@ -1,0 +1,127 @@
+<div class="card">
+  <div class="card-header p-2 d-flex">
+    <div class="utm-icon-goal utm-icon-xs utm-icon-primary"></div>&nbsp;
+    <h6 class="metric-label text-blue-800 font-weight-light">
+      {{ 'graphicBuilder.chartBuilder.goal.title' | translate }}
+    </h6>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="formGoalOption">
+      <div *ngFor="let metric of options.controls; let index =index">
+        <div class="utm-box mt-4 p-3 border-1 border-blue-800 position-relative"
+             formArrayName="options">
+        <span class="p-1 utm-box-label">
+          <i class="icon-list-numbered"></i>
+          {{extractMetricLabel(metric.get('metricId').value, visualization)}}
+         </span>
+          <div [formGroupName]="index" class="d-flex flex-column flex-grow-1">
+            <app-utm-single-color-select
+              (singleColorChange)="options.at(index).get('foregroundColor').setValue($event)"
+              [color]="options.at(index).get('foregroundColor').value">
+            </app-utm-single-color-select>
+            <div class="row m-0 p-0 mt-3">
+              <div class="col-lg-6 col-md-12 col-sm-12 pl-0">
+                <div class="d-flex flex-column flex-grow-1">
+                  <label class="pb-1" for="type">{{ 'graphicBuilder.chartBuilder.goal.type' | translate }}</label>
+                  <ng-select [clearable]="false"
+                             [items]="type"
+                             [loadingText]="'common.loading' | translate"
+                             [loading]="!type"
+                             bindLabel="label"
+                             bindValue="value"
+                             formControlName="type"
+                             id="type">
+                    <ng-template ng-label-tmp let-item="item">
+                      {{ item.label | translate }}
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                      {{ item.label | translate }}
+                    </ng-template>
+                  </ng-select>
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-12 col-sm-12 pr-0">
+                <div class="d-flex flex-column flex-grow-1">
+                  <label class="pb-1" for="cap">{{ 'graphicBuilder.chartBuilder.goal.lineBarStyle' | translate }}</label>
+                  <ng-select [clearable]="false"
+                             [items]="cap"
+                             [loadingText]="'common.loading' | translate"
+                             [loading]="!cap"
+                             bindLabel="label"
+                             bindValue="value"
+                             formControlName="cap"
+                             id="cap">
+                    <ng-template ng-label-tmp let-item="item">
+                      {{ item.label | translate }}
+                    </ng-template>
+                    <ng-template ng-option-tmp let-item="item">
+                      {{ item.label | translate }}
+                    </ng-template>
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-lg-6 col-md-12 col-sm-12 pl-0">
+                <div class="form-group m-0">
+                  <label class="pb-1" for="min">{{ 'graphicBuilder.chartBuilder.goal.min' | translate }}</label>
+                  <input class="border-1 border-grey-600 form-control"
+                         formControlName="min"
+                         id="min"
+                         name=""
+                         type="number">
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-12 col-sm-12 pr-0">
+                <div class="form-group  m-0">
+                  <label class="pb-1" for="max">{{ 'graphicBuilder.chartBuilder.goal.goal' | translate }}</label>
+                  <input class="border-1 border-grey-600 form-control"
+                         formControlName="max"
+                         id="max"
+                         name=""
+                         type="number">
+                </div>
+              </div>
+            </div>
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-lg-6 col-md-12 col-sm-12 pl-0">
+                <div class="form-group m-0">
+                  <label class="pb-1" for="thick">{{ 'graphicBuilder.chartBuilder.goal.lineBarWidth' | translate }}</label>
+                  <input class="border-1 border-grey-600 form-control"
+                         formControlName="thick"
+                         id="thick"
+                         name=""
+                         type="number">
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-12 col-sm-12 pr-0">
+                <div class="form-group  m-0">
+                  <label class="pb-1" for="append">{{ 'graphicBuilder.chartBuilder.goal.formatter' | translate }}</label>
+                  <input class="border-1 border-grey-600 form-control"
+                         formControlName="append"
+                         id="append"
+                         name=""
+                         type="text">
+                </div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <app-utm-toggle (toggleChange)="options.at(index).get('animate').setValue($event)"
+                              [active]="true" label="graphicBuilder.chartBuilder.goal.animateOnLoad"></app-utm-toggle>
+            </div>
+            <div class="form-group mt-3">
+              <label class="pb-1 font-weight-semibold"
+                     for="decimal">{{ 'graphicBuilder.chartBuilder.goal.decimal' | translate }}</label>
+              <input class="border-1 border-grey-600 form-control"
+                     formControlName="decimal" id="decimal"
+                     name=""
+                     type="number">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+</div>

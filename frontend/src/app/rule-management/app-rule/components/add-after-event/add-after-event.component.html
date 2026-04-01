@@ -1,0 +1,154 @@
+<div [formGroup]="form" class="p-2">
+  <!-- Index Pattern, Within and Count -->
+  <div class="row g-2 mt-2 mb-3">
+    <div class="col-md-5">
+      <label for="indexPattern" class="fw-semibold text-secondary">{{ 'ruleManagement.afterEvent.indexPattern' | translate }}</label>
+      <ng-select
+        formControlName="indexPattern"
+        (change)="changeIndexPattern($event.pattern)"
+        [items]="patterns$ | async"
+        bindLabel="pattern"
+        bindValue="pattern"
+        [closeOnSelect]="true"
+        [clearable]="false"
+        class="w-100"
+      ></ng-select>
+    </div>
+    <div class="col-md-5 form-group">
+      <label class="small text-muted">{{ 'ruleManagement.afterEvent.withinTimeRange' | translate }}</label>
+      <input formControlName="within" class="form-control " [placeholder]="'ruleManagement.afterEvent.withinPlaceholder' | translate" />
+    </div>
+    <div class="col-md-2 form-group">
+      <label class="small text-muted">{{ 'ruleManagement.afterEvent.count' | translate }}</label>
+      <input type="number"
+             [ngClass]="{'is-invalid': form.get('count').invalid && form.get('count').touched}"
+             formControlName="count" class="form-control" />
+
+      <div class="invalid-feedback" *ngIf="form.get('count').touched && form.get('count').errors && form.get('count').errors['min']">
+        {{ 'ruleManagement.afterEvent.countMin' | translate }}
+      </div>
+      <div class="invalid-feedback" *ngIf="form.get('count').touched && form.get('count').errors && form.get('count').errors['max']">
+        {{ 'ruleManagement.afterEvent.countMax' | translate }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Expressions -->
+  <div formArrayName="with" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <label class="section-label">{{ 'ruleManagement.afterEvent.conditions' | translate }}</label>
+      <button
+        type="button"
+        class="btn btn-icon btn-sm btn-outline-primary"
+        (click)="addExpression()"
+        [ngbTooltip]="'ruleManagement.afterEvent.addExpressionTooltip' | translate">
+        <i class="icon-plus2"></i>
+        <span>{{ 'common.add' | translate }}</span>
+      </button>
+
+    </div>
+
+    <div *ngFor="let expr of with.controls; let j = index"
+      [formGroupName]="j"
+      class="card border-light shadow-sm mb-3">
+      <div class="card-body py-3 px-3">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label text-muted small">{{ 'common.field' | translate }}</label>
+            <ng-select
+              (change)="onFieldChange($event, j)"
+              formControlName="field"
+              [items]="fields"
+              [addTag]="addField"
+              bindLabel="name"
+              bindValue="name"
+              class="w-100"
+              [searchable]="true"
+              [placeholder]="'common.selectField' | translate"
+            ></ng-select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label text-muted small">{{ 'common.operator' | translate }}</label>
+            <ng-select
+              formControlName="operator"
+              [items]="getOperatorByField(expr.controls['field'].value)"
+              bindLabel="label"
+              bindValue="value"
+              class="w-100"
+              [placeholder]="'common.choose' | translate">
+              <ng-template ng-label-tmp let-item="item">
+                {{ item?.label | translate }}
+              </ng-template>
+              <ng-template ng-option-tmp let-item="item">
+                {{ item?.label | translate }}
+              </ng-template>
+            </ng-select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label text-muted small">{{ 'common.value' | translate }}</label>
+            <input
+              formControlName="value"
+              class="form-control "
+              [placeholder]="'common.enterValue' | translate"
+            />
+          </div>
+
+          <div class="col-md-1 text-end">
+            <button
+              type="button"
+              class="btn btn-link text-danger"
+              (click)="removeExpression(j)"
+              [ngbTooltip]="'common.remove' | translate">
+              <i class="icon-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div formArrayName="or" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <label class="section-label">{{ 'ruleManagement.afterEvent.or' | translate }}</label>
+      <button
+        type="button"
+        class="btn btn-icon btn-sm btn-outline-primary"
+        (click)="addOr()"
+        [ngbTooltip]="'ruleManagement.afterEvent.addOrTooltip' | translate"
+      >
+        <i class="icon-plus2"></i>
+        <span>{{ 'common.add' | translate }}</span>
+      </button>
+
+    </div>
+
+    <div *ngFor="let nested of or.controls; let k = index" class="card border shadow-sm mb-3">
+      <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <i class="icon-calendar text-primary"></i>
+        </div>
+        <div class="d-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-icon btn-sm"
+            (click)="removeOr(k)"
+            [ngbTooltip]="'ruleManagement.afterEvent.removeEventTooltip' | translate"
+          >
+            <i style="font-size: 0.75rem" class="icon-cross2"></i>
+          </button>
+        </div>
+      </div>
+      <div class="card-body p-3">
+        <app-after-event
+          [form]="asFormGroup(or.at(k))"
+          (remove)="removeOr(k)"
+        ></app-after-event>
+      </div>
+    </div>
+  </div>
+</div>
+
+

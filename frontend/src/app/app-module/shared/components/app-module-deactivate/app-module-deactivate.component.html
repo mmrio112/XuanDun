@@ -1,0 +1,16 @@
+<app-utm-modal-header [name]="'appModule.disableIntegration.title'"></app-utm-modal-header>
+<div class="container-fluid p-3">
+
+  <h6 class="font-weight-thin mt-3">
+    {{ 'appModule.disableIntegration.message' | translate }}
+  </h6>
+
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-2">
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="continue()" class="btn utm-button utm-button-primary">
+      {{ 'common.continue' | translate }}
+    </button>
+  </div>
+</div>

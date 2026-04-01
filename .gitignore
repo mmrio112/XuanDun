@@ -1,0 +1,22 @@
+*~
+vendor/
+
+**/.idea
+**/.DS_Store
+
+installer/installer
+
+**/.vscode
+**/*.plugin
+geolocation/
+installer/public_key.crt
+.github/scripts/golang-updater/go-updater
+
+
+qodana.yaml
+
+# local automation / browser temp artifacts
+/.playwright-cli/
+
+# local Maven cache used by backend wrapper
+/.m2/

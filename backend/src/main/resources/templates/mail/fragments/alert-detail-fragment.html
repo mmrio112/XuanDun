@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<body>
+
+<div th:fragment="alert-detail"
+     th:with="source=${alert.getTarget()}, destination=${alert.getAdversary()}">
+    <table>
+        <thead>
+        <tr>
+            <th></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:if="${orgName != null && !#strings.isEmpty(orgName)}" style="font-family:Roboto, sans-serif;font-size: 13px">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.organization}"></td>
+            <td style="vertical-align: top;" th:text="${orgName}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.name}"></td>
+            <td style="vertical-align: top;" th:text="${alert.getName()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.id}"></td>
+            <td style="vertical-align: top;" th:text="${alert.getId()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && !#strings.isEmpty(source.getHost())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetHostname}"></td>
+            <td style="vertical-align: top;" th:text="${source.getHost()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && !#strings.isEmpty(source.getIp())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetIp}"></td>
+            <td style="vertical-align: top;" th:text="${source.getIp()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && source.getPort() != null && source.getPort() > 0}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetPort}"></td>
+            <td style="vertical-align: top;" th:text="${source.getPort()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && !#strings.isEmpty(source.getUser())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetUser}"></td>
+            <td style="vertical-align: top;" th:text="${source.getUser()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && source.getGeolocation() != null && !#strings.isEmpty(source.getGeolocation().getCountry())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetCountry}"></td>
+            <td style="vertical-align: top;" th:text="${source.getGeolocation().getCountry()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${source != null && source.getGeolocation() != null && !#strings.isEmpty(source.getGeolocation().getCity())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.targetCity}"></td>
+            <td style="vertical-align: top;" th:text="${source.getGeolocation().getCity()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && !#strings.isEmpty(destination.getHost())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryHostname}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getHost()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && !#strings.isEmpty(destination.getIp())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryIp}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getIp()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && destination.getPort() != null && destination.getPort() > 0}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryPort}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getPort()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && !#strings.isEmpty(destination.getUser())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryUser}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getUser()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && destination.getGeolocation() != null && !#strings.isEmpty(destination.getGeolocation().getCountry())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryCountry}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getGeolocation().getCountry()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${destination != null && destination.getGeolocation() != null && !#strings.isEmpty(destination.getGeolocation().getCity())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{email.alert.adversaryCity}"></td>
+            <td style="vertical-align: top;" th:text="${destination.getGeolocation().getCity()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${!#strings.isEmpty(alert.getStatusLabel())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.status}"></td>
+            <td style="vertical-align: top;" th:text="${alert.getStatusLabel()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${!#strings.isEmpty(alert.getSeverityLabel())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.severity}"></td>
+            <td style="vertical-align: top;" th:text="${alert.getSeverityLabel()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${!#strings.isEmpty(alert.getCategory())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.category}"></td>
+            <td style="vertical-align: top;" th:text="${alert.getCategory()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${!#strings.isEmpty(alert.getDescription())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.alertDescription}"></td>
+            <td style="vertical-align: top;" th:utext="${alert.getDescription()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px"
+            th:if="${!#strings.isEmpty(alert.getSolution())}">
+            <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.proposedSolution}"></td>
+            <td style="vertical-align: top;" th:utext="${alert.getSolution()}"></td>
+        </tr>
+
+        <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+            <td style="font-weight: bold;vertical-align: top;" colspan="2">
+                <div style="font-family:Roboto, sans-serif;font-size: 13px">
+                    <a th:href="@{|${baseUrl}/data/alert/detail/${alert.getId()}|}">
+                        <span th:text="#{email.alert.viewDetail}">查看告警详情</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

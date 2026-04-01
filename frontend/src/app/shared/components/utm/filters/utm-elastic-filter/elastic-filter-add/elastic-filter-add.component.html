@@ -1,0 +1,131 @@
+<div class="modal-body p-2" style="min-width: 400px">
+  <form [formGroup]="formFilter" class="form w-100">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="d-flex flex-column flex-grow-1">
+          <label class="pb-1" for="visType">{{ 'common.field' | translate }}</label>
+          <ng-select (change)="changeField($event)"
+                     [clearable]="false"
+                     [items]="fields"
+                     [loadingText]="'common.loadingFields' | translate"
+                     [loading]="loading"
+                     [virtualScroll]="true"
+                     [searchable]="true"
+                     id="visType"
+                     bindLabel="name"
+                     bindValue="name"
+                     formControlName="field"
+                     [placeholder]="'common.selectField' | translate">
+            <ng-template let-item="item" ng-option-tmp>
+              <span class="span-small-icon" title="{{item.name}}"><i [ngClass]="resolveIcon(item)"
+                                                                     class="mr-1"></i>{{item.name}}</span>
+            </ng-template>
+          </ng-select>
+        </div>
+        <span *ngIf="!formFilter.get('field').valid" class="text-danger-800 mt-2 mb-2">
+        {{ 'common.pleaseChooseField' | translate }}
+      </span>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mt-2">
+        <div class="d-flex flex-column flex-grow-1">
+          <label class="pb-1" for="visType">{{ 'common.operator' | translate }}</label>
+          <ng-select (click)="selectOperator($event)"
+                     [clearable]="false"
+                     [items]="operators"
+                     (change)="onOperatorChange($event)"
+                     [loadingText]="'common.loadingOperators' | translate"
+                     [loading]="!operators"
+                     [searchable]="true"
+                     bindLabel="name"
+                     bindValue="operator"
+                     formControlName="operator"
+                     id="operators">
+            <ng-template ng-option-tmp let-item="item">
+              {{ item.name | translate }}
+            </ng-template>
+            <ng-template ng-label-tmp let-item="item">
+              {{ item.name | translate }}
+            </ng-template>
+          </ng-select>
+        </div>
+      </div>
+      <div class="value-container w-100"
+           *ngIf="formFilter.get('operator').value !== operatorEnum.EXIST &&
+            formFilter.get('operator').value !== operatorEnum.DOES_NOT_EXIST">
+        <div *ngIf="applySelectFilter()"
+             class="col-lg-12 col-md-12 col-sm-12 mt-2">
+          <div class="d-flex flex-column flex-grow-1">
+            <label class="pb-1" for="values">{{ 'common.value' | translate }}</label>
+            <ng-select [addTagText]="'common.addValue' | translate"
+                       [addTag]="true"
+                       [clearable]="false"
+                       [hideSelected]="true"
+                       [items]="fieldValues"
+                       [notFoundText]="'common.noOptionsAvailable' | translate"
+                       [loadingText]="'common.loadingFieldValues' | translate"
+                       [loading]="loadingValues"
+                       [multiple]="multiple"
+                       [searchable]="true"
+                       bindLabel="name"
+                       bindValue="name"
+                       formControlName="value"
+                       id="values">
+            </ng-select>
+          </div>
+        </div>
+        <div *ngIf="!applySelectFilter() && !(formFilter.get('operator').value===operatorEnum.IS_BETWEEN
+           ||formFilter.get('operator').value===operatorEnum.IS_NOT_BETWEEN)"
+             class="col-lg-12 col-md-12 col-sm-12 mt-2">
+          <div class="d-flex flex-column flex-grow-1"
+               *ngIf="formFilter.get('operator').valid && formFilter.get('field').valid">
+            <label class="pb-1" for="value">{{ 'common.value' | translate }}</label>
+            <input class="form-control utm-input-text-font12" formControlName="value" id="value">
+          </div>
+        </div>
+        <div *ngIf="(formFilter.get('operator').value===operatorEnum.IS_BETWEEN
+           ||formFilter.get('operator').value===operatorEnum.IS_NOT_BETWEEN)"
+             class="col-lg-12 col-md-12 col-sm-12 mt-2">
+          <div *ngIf="(field.type!==fieldTypes.TEXT && field.type!==fieldTypes.STRING)">
+            <div class="d-flex flex-column flex-grow-1">
+              <label class="pb-1" for="valueFrom">{{ 'common.from' | translate }}</label>
+              <input class="form-control utm-input-text-font12"
+                     [(ngModel)]="valueFrom"
+                     [ngModelOptions]="{standalone:true}"
+                     [type]="field.type===fieldTypes.LONG || field.type===fieldTypes.NUMBER?'number':'text'"
+                     id="valueFrom">
+            </div>
+            <div class="d-flex flex-column flex-grow-1 mt-2">
+              <label class="pb-1" for="ValueTo">{{ 'common.to' | translate }}</label>
+              <input class="form-control utm-input-text-font12"
+                     [(ngModel)]="valueTo"
+                     [ngModelOptions]="{standalone:true}"
+                     [type]="field.type===fieldTypes.LONG || field.type===fieldTypes.NUMBER?'number':'text'"
+                     id="ValueTo">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="d-flex justify-content-end pr-2 mt-2">
+  <button (click)="addFilter()" [disabled]="
+    !formFilter.valid ||
+    (
+      (formFilter.get('operator').value !== operatorEnum.IS_BETWEEN &&
+       formFilter.get('operator').value !== operatorEnum.EXIST &&
+       formFilter.get('operator').value !== operatorEnum.IS_NOT_BETWEEN &&
+       formFilter.get('operator').value !== operatorEnum.DOES_NOT_EXIST &&
+       !formFilter.get('value').value
+      ) ||
+      (
+        (formFilter.get('operator').value === operatorEnum.IS_BETWEEN ||
+         formFilter.get('operator').value === operatorEnum.IS_NOT_BETWEEN) &&
+        (!valueFrom || !valueTo)
+      )
+    )"
+          class="btn btn-secondary utm-button utm-button-primary" type="button">
+    <i class="icon-filter4"></i>&nbsp;
+    <span>{{ filter ? ('common.editFilter' | translate) : ('common.addFilter' | translate) }}</span>
+  </button>
+</div>

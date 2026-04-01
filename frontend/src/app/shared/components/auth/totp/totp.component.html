@@ -1,0 +1,128 @@
+<div class="bg-image-utmstack"></div>
+
+<div class="d-flex justify-content-center align-items-center h-100 w-100 mt-auto utm-auth-cover">
+  <div class="bg-white d-flex flex-column align-items-stretch flex-center rounded-4 w-350px p-4 border-grey">
+    <div class="text-center my-2 d-flex justify-content-center">
+      <div class="login-pic">
+        <img *ngIf="(loginImage$ | async) as logo; else loadImage"
+             [src]="sanitizer.bypassSecurityTrustUrl(logo)"
+             alt="" data-loading="lazy">
+        <ng-template #loadImage>
+          <i class="icon-image4" style="font-size: 100px;opacity: 0.1"></i>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="d-flex flex-center flex-column flex-column-fluid">
+      <div class="text-center my-2">
+        <h5 class="fw-semibold mb-2 text-dark">{{ 'tfa.totp.title' | translate }}</h5>
+        <p class="text-muted mb-0">
+          {{ 'tfa.totp.description' | translate }}
+        </p>
+      </div>
+
+      <div class="px-4">
+        <div class="method-info p-2 rounded"
+             style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+          <div class="d-flex align-items-center justify-content-center">
+            <div class="method-icon me-3 d-flex align-items-center justify-content-center"
+                 style="width: 40px; height: 40px; background-color: #e0f2fe; border-radius: 8px;">
+              <i class="{{ method === TfaMethod.EMAIL ? 'icon-envelop' : 'icon-mobile' }} text-primary"
+                 style="font-size: 16px;"></i>
+            </div>
+            <div class="method-details ml-2">
+              <div class="fw-medium text-dark" style="font-size: 14px;">
+                {{ method === TfaMethod.EMAIL ? ('tfa.totp.methodEmail' | translate) : ('tfa.totp.methodApp' | translate) }}
+              </div>
+              <small class="text-muted" style="font-size: 12px;">
+                <ng-container *ngIf="method === TfaMethod.TOTP">
+                  {{ 'tfa.totp.useAuthenticatorApp' | translate }}
+                </ng-container>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-0 border-0">
+        <div class="card-body px-4 pb-2">
+          <form (ngSubmit)="onSubmit()" #verifyForm="ngForm" novalidate>
+            <div class="form-group has-feedback form-group-feedback form-group-feedback-right mb-4">
+              <div class="spinner-container">
+                <app-utm-spinner [loading]="isVerifying" label=""></app-utm-spinner>
+              </div>
+              <input
+                [disabled]="isVerifying"
+                id="verificationCode"
+                name="verificationCode"
+                type="text"
+                class="form-control border-start-0 text-center"
+                [(ngModel)]="verificationCode"
+                (ngModelChange)="clearError()"
+                required
+                minlength="6"
+                maxlength="6"
+                autocomplete="one-time-code"
+                [placeholder]="'tfa.totp.enterCodePlaceholder' | translate"
+                [class.is-invalid]="verifyForm.submitted && (verificationCode.length < 6 || verifyForm.invalid)"
+              />
+            </div>
+
+            <div class="d-grid mb-2 relative" style="display:none;">
+              <button
+                type="submit"
+                class="btn utm-button utm-button-primary w-100"
+                [disabled]="isVerifying || verificationCode.length < 6 || isVerified"
+                style="height: 45px; border-radius: 6px; font-weight: 600; border: none; font-size: 14px;">
+
+                <ng-container *ngIf="isVerifying">
+                  <span class="spinner-border spinner-border-sm me-2"
+                        style="width: 16px; height: 16px;"
+                        role="status"></span>
+                  {{ 'tfa.totp.verifying' | translate }}
+                </ng-container>
+
+                <ng-container *ngIf="!isVerifying">
+                  {{ 'tfa.totp.verifyContinue' | translate }}
+                </ng-container>
+              </button>
+            </div>
+
+            <div *ngIf="errorMessage"
+                 class="alert alert-danger border-0 text-center mb-3"
+                 style="background-color: #fef2f2; color: #dc2626; border-radius: 6px; font-size: 13px; padding: 12px;">
+              <i class="icon-exclamation ml-2"></i>
+              {{ errorMessage | translate }}
+            </div>
+          </form>
+
+          <div class="d-flex flex-column justify-content-center text-center cursor-pointer" *ngIf="!isVerified">
+            <button type="button"
+                    class="btn btn-link text-muted text-lg"
+                    style="font-size: 0.9rem; text-decoration: none !important;"
+                    (click)="backToLogin()">
+              <div class="d-flex align-items-center justify-content-center">
+                <i class="icon-arrow-left22 ml-2"></i>
+                <span class="txt2">
+                  {{ 'tfa.totp.backToLogin' | translate }}
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isVerified" class="mt-2 p-3 rounded"
+         style="background-color: #fffbeb; border: 1px solid #fed7aa;">
+      <div class="d-flex align-items-start">
+        <i class="fas fa-shield-alt me-2 mt-1"
+           style="font-size: 12px; color: #f59e0b; flex-shrink: 0;"></i>
+        <small class="text-muted" style="font-size: 11px; line-height: 1.4; color: #78716c;">
+          <strong>{{ 'tfa.common.securityNoticeTitle' | translate }}</strong>
+          {{ 'tfa.common.securityNoticeBody' | translate }}
+        </small>
+      </div>
+    </div>
+  </div>
+</div>

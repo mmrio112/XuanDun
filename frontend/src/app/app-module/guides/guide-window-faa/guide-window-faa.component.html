@@ -1,0 +1,287 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.windowsFaa.title' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-warning alert-styled-right">
+      {{ 'appModule.guides.windowsFaa.warning' | translate }}
+    </div>
+
+    <h5 class="mb-2 text-primary">
+      {{ 'appModule.guides.windowsFaa.server.title' | translate }}
+    </h5>
+    <h6 class="font-weight-semibold mt-3 mb-3">
+      {{ 'appModule.guides.windowsFaa.server.configureTitle' | translate }}
+    </h6>
+    <ol class="setup_list ml-3">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.enablePolicy' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             height="auto"
+             src="../../../../assets/img/guides/windows-faa/audit-file-system-group-policy.png"
+             width="60%">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.auditEvents' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/audit-file-system-properties.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.enablePerFile' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/folder-properties.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.advanced' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             height="auto"
+             src="../../../../assets/img/guides/windows-faa/advanced-security-settings.png"
+             width="60%">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.defineUserGroup' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             height="auto"
+             src="../../../../assets/img/guides/windows-faa/auditing-entry.png"
+             width="60%">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          {{ 'appModule.guides.windowsFaa.server.steps.loggedEvent' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             height="auto"
+             src="../../../../assets/img/guides/windows-faa/event-viewer-file-access-log.png"
+             width="60%">
+      </li>
+    </ol>
+
+    <h5 class="mb-2 text-primary">
+      {{ 'appModule.guides.windowsFaa.desktop.title' | translate }}
+    </h5>
+    <h6 class="font-weight-semibold mt-3 mb-3">
+      {{ 'appModule.guides.windowsFaa.desktop.policyTitle' | translate }}
+    </h6>
+    <ol class="setup_list ml-3">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.launchConsole' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.createGpo' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.windowsFaa.desktop.steps.editGpo' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.windowsFaa.desktop.steps.navigateSecurity' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.setPolicy' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.setObjectAccess' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure1-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.doubleClickPolicy' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure2-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.defineSettings' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.selectOptions' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.applyOk' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          {{ 'appModule.guides.windowsFaa.desktop.steps.updatePolicy' | translate }}
+        </p>
+        <div class="w-75 mt-3">
+          <app-utm-code-view code="Gpupdate /force"></app-utm-code-view>
+        </div>
+      </li>
+    </ol>
+
+    <h6 class="font-weight-semibold mt-3 mb-3">
+      {{ 'appModule.guides.windowsFaa.trackFiles.title' | translate }}
+    </h6>
+    <p class="mb-3">
+      {{ 'appModule.guides.windowsFaa.trackFiles.intro' | translate }}
+    </p>
+    <ol class="setup_list ml-3">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.openExplorer' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.windowsFaa.trackFiles.steps.rightClickProperties' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.goSecurity' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure4-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.clickAdvanced' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.goAuditing' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure5-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.addEntry' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.selectPrincipal' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.chooseUsers' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure6-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.clickOk' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.selectType' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          <span [innerHTML]="'appModule.guides.windowsFaa.trackFiles.steps.permissions' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">12</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.closeAuditWindow' | translate }}
+        </p>
+        <img alt=""
+             class="step-img"
+             src="../../../../assets/img/guides/windows-faa/Figure7-1.png">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">13</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.backAdvanced' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">14</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.applyOk' | translate }}
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">15</span>
+          {{ 'appModule.guides.windowsFaa.trackFiles.steps.closeProperties' | translate }}
+        </p>
+      </li>
+    </ol>
+
+    <h6 class="font-weight-semibold mt-3 mb-3">
+      {{ 'appModule.guides.windowsFaa.viewer.title' | translate }}
+    </h6>
+    <div class="ml-3">
+      <p class="font-size-base">{{ 'appModule.guides.windowsFaa.viewer.paragraph1' | translate }}</p>
+      <p class="font-size-base">{{ 'appModule.guides.windowsFaa.viewer.paragraph2' | translate }}</p>
+      <p class="font-size-base">{{ 'appModule.guides.windowsFaa.viewer.paragraph3' | translate }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.socAi.title' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">1</span> {{ 'appModule.guides.socAi.step1' | translate }}
+          <img [alt]="'appModule.guides.socAi.image1Alt' | translate" class="step-img"
+               src="../../../../assets/img/guides/soc-ai/step1.png">
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">2</span> {{ 'appModule.guides.socAi.step2' | translate }}
+        </p>
+        <img [alt]="'appModule.guides.socAi.image2Alt' | translate" class="step-img"
+             src="../../../../assets/img/guides/soc-ai/step2.png">
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">3</span> {{ 'appModule.guides.socAi.step3' | translate }}
+        </p>
+        <div class="row mt-3">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <app-int-generic-group-config [moduleId]="integrationId"
+                                          [allowAdd]="false"
+                                          [editable]="false"
+                                          (configValidChange)="configValidChange($event)"
+                                          [serverId]="serverId"></app-int-generic-group-config>
+          </div>
+        </div>
+
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">4</span>
+          {{ 'appModule.guides.socAi.step4' | translate }}
+        </p>
+        <app-app-module-activate-button [module]="module.SOC_AI" [type]="'integration'"
+                                        [disabled]="false"
+                                        [serverId]="serverId"
+                                        class="mt-3">
+        </app-app-module-activate-button>
+      </li>
+    </ol>
+  </div>
+</div>

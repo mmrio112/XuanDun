@@ -1,0 +1,219 @@
+<div class="d-flex justify-content-start align-items-start flex-column">
+  <div *ngIf="!checkConfigValid() && !loading"
+       class="w-100 alert alert-warning alert-styled-right mb-3 alert-dismissible">
+    <span class="font-weight-semibold">{{ 'common.warning' | translate }}! </span>
+    <span>{{ 'common.requiredConfigWarning' | translate }}</span>
+  </div>
+  <div *ngIf="configToSave.length > 0 && checkConfigValid() && !loading"
+       class="w-100 alert alert-info alert-styled-right mb-3">
+       <span class="font-weight-semibold">
+          {{ 'common.unsavedChangesNotice' | translate }}
+       </span>
+  </div>
+
+  <div class="w-100 d-flex justify-content-between align-items-center">
+    <h6 class="font-weight-semibold mb-2">{{ sectionTitleKey(section) | translate }}</h6>
+    <div class="header-elements">
+      <button (click)="deleteConfig()"
+              *ngIf="allowDeleteSection"
+              class="btn text-danger btn-link mr-2 font-size-base span-small-icon">
+        <i class="icon-trash-alt"></i>
+        {{ 'common.deleteConfiguration' | translate }}
+      </button>
+
+      <app-utm-email-conf-check [validConfig]="(!checkConfigValid() || saving)"
+                                [configToSave]="configToSave"
+                                [emailConfig]="configs"
+                                (isChecked) = "checkedEmailConfig($event)"
+                                class="mr-2"
+                                *ngIf="section.shortName === sectionType[sectionType.EMAIL]"></app-utm-email-conf-check>
+
+      <app-utm-tfa-conf-check   [validConfig]="(!checkConfigValid() || saving)"
+                                [configToSave]="configToSave"
+                                [config]="configs"
+                                (isChecked) = "checkedTFAConfig($event)"
+                                class="mr-2"
+                                *ngIf="section.shortName === sectionType[sectionType.TFA]"></app-utm-tfa-conf-check>
+
+      <button (click)="saveConfig()"
+              [disabled]="!checkConfigValid() || saving || configToSave.length === 0 || (section.shortName === sectionType[sectionType.EMAIL] && !isCheckedEmailConfig) || (section.shortName === sectionType[sectionType.TFA] && !isCheckedTFAConfig)"
+              class="btn utm-button utm-button-primary font-size-base span-small-icon">
+        <i [ngClass]="saving ? 'icon-spinner2 spinner' : 'icon-cog3'"></i>
+        {{ 'common.saveChanges' | translate }}
+      </button>
+    </div>
+
+  </div>
+  <p *ngIf="sectionDescription(section)" class="mb-3 mt-3">{{ sectionDescription(section) }}</p>
+  <div *ngIf="configs.length >0 && !loading" class="d-flex gap-3 flex-wrap w-100">
+    <ng-container *ngFor="let conf of getConfigs()">
+      <div [ngClass]="conf.confParamDatatype === configDataTypeEnum.List || conf.confParamDatatype === configDataTypeEnum.EmailList || conf.confParamDatatype === ConfigDataTypeEnum.Cron ? 'w-100 order-8':'w-30'"
+           class="form-group mb-4" *ngIf="(conf.confParamShort !== 'utmstack.tw.enable') || (conf.confParamShort === 'utmstack.tw.enable' && versionType === VERSION_TYPE.ENTERPRISE)">
+        <label [for]="'sectionParam'+conf.id"
+               class="pb-1 span-small-icon d-flex justify-content-between align-items-center">
+      <span>
+        <i *ngIf="conf.confParamRequired"
+           [ngClass]="!(conf.confParamRequired &&
+             (conf.confParamValue === '' || conf.confParamValue === null || conf.confParamValue === undefined))
+         ?'icon-checkmark-circle text-success' :'text-danger icon-circle2'"
+           [ngbTooltip]="'common.thisParamIsRequired' | translate"
+           class="mr-1"
+           placement="auto"></i>
+        {{ paramLabel(conf) }}
+      </span>
+          <span>
+          <i *ngIf="paramDescription(conf)"
+             [ngbTooltip]="paramDescription(conf)"
+             class="ml-2 text-primary icon-question3" placement="auto"></i>
+          <i *ngIf="conf.confParamRestartRequired"
+             class="ml-1 text-danger icon-notification2"
+             [ngbTooltip]="'common.reloadRequiredNotice' | translate" placement="auto"></i>
+      </span>
+        </label>
+        <div class="position-relative w-100">
+          <input (input)="save(conf.confParamValue,conf)"
+                 *ngIf="conf.confParamDatatype === configDataTypeEnum.Text ||
+             conf.confParamDatatype === configDataTypeEnum.Tel ||
+             conf.confParamDatatype === configDataTypeEnum.Number ||
+             conf.confParamDatatype === configDataTypeEnum.Email ||
+             conf.confParamDatatype === configDataTypeEnum.Password"
+                 [(ngModel)]="conf.confParamValue"
+                 [id]="'sectionParam'+conf.id"
+                 [required]="conf.confParamRequired"
+                 [disabled]="checkDisable(conf)"
+                 [type]="conf.confParamDatatype" class="form-control pr-5">
+
+          <i *ngIf="allowCopy(conf)"
+             (click)="copyCode(conf)"
+             class="icon-copy position-absolute top-25 end-0 translate-middle-y me-2 cursor-pointer"
+             [ngbTooltip]="'common.copy' | translate"
+             style="z-index: 1;"
+          ></i>
+        </div>
+
+        <small *ngIf="conf.confParamRegexp && conf.confParamValue != ''  && !isValid(conf) && conf.confParamDatatype !== configDataTypeEnum.EmailList" class="form-text text-danger">
+          {{ 'common.paramInvalid' | translate:{name: paramLabel(conf)} }}
+        </small>
+
+        <app-utm-toggle *ngIf="conf.confParamDatatype === configDataTypeEnum.Bool"
+                        (toggleChange)="save($event === true?'true':'false',conf)"
+                        [active]="conf.confParamValue ==='true'"
+                        [label]="'common.enableDisableParamConfiguration'">
+        </app-utm-toggle>
+
+        <textarea (input)="save(conf.confParamValue,conf)"
+                  *ngIf="conf.confParamDatatype === configDataTypeEnum.List || conf.confParamDatatype === configDataTypeEnum.EmailList"
+                  [(ngModel)]="conf.confParamValue"
+                  [id]="'sectionParam'+conf.id"
+                  [required]="conf.confParamRequired"
+                  class="form-control"
+                  rows="4"></textarea>
+        <small *ngIf="conf.confParamDatatype === configDataTypeEnum.EmailList && !isValid(conf)" class="form-text text-danger">
+          {{ 'validation.emailList' | translate }}
+        </small>
+
+        <ng-select [clearable]="false"
+                   [searchable]="true"
+                   (change)="save(conf.confParamValue,conf)"
+                   *ngIf="conf.confParamDatatype === configDataTypeEnum.TimezoneList"
+                   [items]="timezones"
+                   [loadingText]="'common.loadingTimezones' | translate"
+                   [loading]="!timezones"
+                   groupBy="zone"
+                   bindValue="timezone"
+                   [(ngModel)]="conf.confParamValue"
+                   id="timezoneSetting">
+          <ng-template ng-option-tmp ng-label-tmp let-item="item">
+            ({{ item.timezone | timezoneOffset }}) {{ item.label }}
+          </ng-template>
+
+        </ng-select>
+
+        <ng-select [clearable]="false"
+                   [searchable]="true"
+                   (change)="save(conf.confParamValue,conf)"
+                   *ngIf="conf.confParamDatatype === configDataTypeEnum.DateFormatList"
+                   [items]="dateFormats"
+                   [loadingText]="'common.loadingDateFormats' | translate"
+          [loading]="!dateFormats"
+          bindValue="format"
+          [(ngModel)]="conf.confParamValue"
+          id="dateFormatSetting">
+          <ng-template let-item="item" ng-option-tmp>
+            <span class="span-small-icon">{{item.label | translate}} ({{item.equivalentTo}})</span>
+          </ng-template>
+        </ng-select>
+
+        <ng-container *ngIf="conf.confParamDatatype === configDataTypeEnum.Radio && conf.confParamOption">
+          <div class="d-flex justify-content-start align-items-center">
+            <div *ngFor="let option of conf.confParamOption.split(',');let i = index">
+              <div
+                class="d-flex justify-content-start align-items-center alert-radio-container"
+                [ngClass]="{'ml-3':i !== 0}">
+          <span (click)="save(option, conf)"
+                [ngClass]="{'text-blue-800':option==conf.confParamValue}" class="mb-0 cursor-pointer medium-icon">
+          <i [ngClass]="option==conf.confParamValue?'icon-radio-checked':'icon-circle'"></i>&nbsp;
+          <span class="">{{ paramOptionLabel(conf, option) }}</span>
+        </span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="conf.confParamDatatype === configDataTypeEnum.CountryList">
+          <ng-select #countryList="ngModel"
+                     [items]="getSelectOptions(getName(conf.confParamShort))"
+                     bindLabel="name"
+                     bindValue="code"
+                     [disabled]="conf.section.id === sectionType.INSTANCE_REGISTRATION"
+                     [searchable]="true"
+                     [multiple]="false"
+                     [clearable]="false"
+                     [loading]="isLoading[getName(conf.confParamShort)]"
+                     [virtualScroll]="true"
+                     [(ngModel)]="conf.confParamValue"
+                     [ngClass]="{'is-invalid': countryList.invalid,
+                    'is-valid': countryList.valid}">
+
+            <ng-template ng-option-tmp let-item="item">
+              <app-utm-country-flag
+                [showCountry]="true"
+                [country]="item.name"
+                [countryCode]="item.code.toLowerCase()">
+              </app-utm-country-flag>
+            </ng-template>
+
+            <ng-template ng-label-tmp let-item="item">
+              <app-utm-country-flag
+                [showCountry]="true"
+                [country]="item.name"
+                [countryCode]="item.code.toLowerCase()">
+              </app-utm-country-flag>
+            </ng-template>
+
+          </ng-select>
+        </ng-container>
+
+        <ng-container *ngIf="conf.confParamDatatype === ConfigDataTypeEnum.Cron">
+          <app-utm-schedule-config [(ngModel)]="conf.confParamValue"
+                                   (ngModelChange)="save(conf.confParamValue, conf)">
+          </app-utm-schedule-config>
+        </ng-container>
+
+
+        <small *ngIf="conf.confParamRequired &&
+             (conf.confParamValue === '' || conf.confParamValue === null || conf.confParamValue === undefined)"
+               class="text-danger">
+          {{ 'common.paramRequired' | translate:{name: paramLabel(conf)} }}
+        </small>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="configs.length<3">
+      <div class="dummy-div w-30"></div>
+    </ng-container>
+  </div>
+  <div *ngIf="loading" class="w-100 d-flex justify-content-center align-items-center p-5 w-100">
+    <app-utm-spinner *ngIf="loading" [label]="'common.loadingConfigurations'" [loading]="loading"></app-utm-spinner>
+  </div>
+</div>
+

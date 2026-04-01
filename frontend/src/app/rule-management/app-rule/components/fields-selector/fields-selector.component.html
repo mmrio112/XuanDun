@@ -1,0 +1,19 @@
+<div class="form-group-select">
+  <label> {{ controlName && controlName === 'deduplicateBy'
+    ? ('ruleManagement.form.deduplicatedBy' | translate)
+    : ('ruleManagement.form.groupBy' | translate)}}</label>
+  <div [formGroup]="formGroup" class="p-2">
+    <ng-select
+      [formControlName]="controlName"
+      [items]="fields$ | async"
+      bindLabel="name"
+      [multiple]="true"
+      bindValue="name"
+      [addTag]="addTag"
+      [closeOnSelect]="true"
+      [clearable]="false"
+      [loadingText]="'loadingFields' | translate"
+      class="w-100"
+    ></ng-select>
+  </div>
+</div>

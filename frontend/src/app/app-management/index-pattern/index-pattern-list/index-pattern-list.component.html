@@ -1,0 +1,113 @@
+<div class="card w-100 h-100 m-h-0">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h6 class="card-title mb-0 text-uppercase label-header">
+      {{ 'appManagement.indexPattern.pageTitle' | translate }}
+      <span (click)="viewIndexHelp()"
+            class="ml-2 text-blue-800 cursor-pointer"
+            [ngbTooltip]="'appManagement.indexPattern.helpTooltip' | translate"
+            placement="bottom"
+            tooltipClass="utm-tooltip-bottom">
+        <i class="icon-question3"></i>
+      </span>
+    </h6>
+    <button (click)="createIndexPattern()"
+            class="btn utm-button utm-button-primary">
+      <i class="icon-regexp2 mr-2"></i> {{ 'appManagement.indexPattern.createButton' | translate }}
+    </button>
+  </div>
+    <div class="d-flex justify-content-between align-items-center px-3">
+      <app-utm-search-input (searchFor)="searchIndex($event)"
+                            [searching]="searching"
+                            [placeholder]="'appManagement.indexPattern.searchPlaceholder' | translate">
+      </app-utm-search-input>
+    </div>
+
+    <div class="table-responsive resizable-table-responsive h-100">
+      <table class="table text-nowrap">
+        <thead>
+        <tr>
+          <th (sort)="onSortBy($event)"
+              [sortable]="'pattern'" appColumnSortable
+              class="font-weight-semibold cursor-pointer"
+              scope="col">
+            {{ 'appManagement.indexPattern.pattern' | translate }}&nbsp;
+          </th>
+          <th (sort)="onSortBy($event)"
+              [sortable]="'patternModule'" appColumnSortable
+              class="font-weight-semibold cursor-pointer"
+              scope="col">
+            {{ 'appManagement.indexPattern.usedByIntegration' | translate }}&nbsp;
+          </th>
+          <th class="font-weight-semibold" style="width: 30px">{{ 'appManagement.indexPattern.action' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody *ngIf="patterns.length>0 && !loading">
+        <tr *ngFor="let pattern of patterns">
+          <td>
+                <span>
+                   {{pattern.pattern}}
+                </span>
+          </td>
+          <td>
+                <span [hidden]="pattern.patternModule === null"
+                      *ngFor="let module of getModules(pattern)"
+                      class="badge p-1 border-1 m-1">
+                   {{module}}
+                </span>
+          </td>
+          <td class="td-action">
+            <div *ngIf="!pattern.patternSystem;else system"
+                 class="d-flex justify-content-end align-items-center medium-icon">
+              <i (click)="editIndexPattern(pattern)"
+                 class="icon-pencil3 cursor-pointer mr-3"
+                 [ngbTooltip]="'appManagement.indexPattern.editTooltip' | translate" tooltipClass="utm-tooltip-top"></i>
+
+              <i (click)="deleteIndexPattern(pattern)" class="icon-cross2 cursor-pointer"
+                 [ngbTooltip]="'appManagement.indexPattern.deleteTooltip' | translate"
+                 placement="left"
+                 tooltipClass="utm-tooltip"></i>
+            </div>
+            <ng-template #system>
+              <div class="d-flex justify-content-end align-items-center medium-icon">
+                <i class="icon-question3 cursor-pointer"
+                   [ngbTooltip]="'appManagement.indexPattern.systemTooltip' | translate"
+                   placement="left"
+                   tooltipClass="utm-tooltip"></i>
+              </div>
+            </ng-template>
+          </td>
+        </tr>
+        </tbody>
+        <tbody *ngIf="(patterns.length===0 && !loading)">
+        <tr>
+          <td colspan="5">
+            <app-no-data-found></app-no-data-found>
+          </td>
+        </tr>
+        </tbody>
+        <tbody *ngIf="loading">
+        <tr>
+          <td colspan="5">
+            <div class="p-5 d-flex  justify-content-center align-items-center text-blue-800">
+              <app-utm-spinner [height]="'35px'"
+                               [label]="'appManagement.indexPattern.loading'"
+                               [loading]="loading"
+                               [width]="'35px'">
+              </app-utm-spinner>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="patterns && patterns.length>0" class="py-3">
+      <div class="row justify-content-center">
+        <ngb-pagination
+          (pageChange)="loadPage($event)"
+          [collectionSize]="totalItems"
+          [maxSize]="5"
+          [pageSize]="itemsPerPage"
+          [size]="'sm'"></ngb-pagination>
+      </div>
+    </div>
+</div>

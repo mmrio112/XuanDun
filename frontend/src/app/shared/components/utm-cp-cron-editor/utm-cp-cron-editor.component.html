@@ -1,0 +1,101 @@
+<form [formGroup]="form" class="p-4">
+  <div class="row gy-3">
+    <!-- Frequency Selector -->
+    <div class="col-md-4">
+      <label class="form-label fw-semibold" for="timeFrequency">{{ 'cronEditor.frequencyLabel' | translate }}</label>
+      <ng-select
+        id="timeFrequency"
+        formControlName="timeFrequency"
+        [clearable]="false"
+        [searchable]="false"
+        [items]="frequencyOptions"
+        bindValue="value"
+        (change)="onChangeFrequency()"
+        class="w-100 flex-item">
+        <ng-template ng-label-tmp let-item="item">
+          {{ item.labelKey | translate }}
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item">
+          {{ item.labelKey | translate }}
+        </ng-template>
+      </ng-select>
+    </div>
+
+    <!-- Time Selector -->
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">{{ 'cronEditor.timeLabel' | translate }}</label>
+      <ngb-timepicker
+        formControlName="time"
+        [seconds]="false"
+        [spinners]="false"
+        [meridian]="false"
+        class="w-100 flex-item">
+      </ngb-timepicker>
+    </div>
+
+    <!-- Daily Frequency -->
+    <div class="col-md-4" *ngIf="timeFrequency.value === TimeFrequency.Daily">
+      <label class="form-label fw-semibold" for="dailyFrequency">{{ 'cronEditor.repeatEveryDays' | translate }}</label>
+      <ng-select
+        id="dailyFrequency"
+        formControlName="dailyFrequency"
+        [clearable]="false"
+        [searchable]="false"
+        [items]="frequenciesByType"
+        (change)="emitChange()"
+        class="w-100 flex-item">
+      </ng-select>
+    </div>
+
+    <!-- Monthly Frequency -->
+    <div class="col-md-4" *ngIf="timeFrequency.value === TimeFrequency.Monthly">
+      <label class="form-label fw-semibold" for="monthlyFrequency">{{ 'cronEditor.repeatEveryMonths' | translate }}</label>
+      <ng-select
+        id="monthlyFrequency"
+        formControlName="monthlyFrequency"
+        [clearable]="false"
+        [searchable]="false"
+        [items]="frequenciesByType"
+        (change)="emitChange()"
+        class="w-100 flex-item">
+      </ng-select>
+    </div>
+
+    <!-- Annual Frequency -->
+    <div class="col-md-4" *ngIf="timeFrequency.value === TimeFrequency.Yearly">
+      <label class="form-label fw-semibold" for="yearlyFrequency">{{ 'cronEditor.repeatEveryMonth' | translate }}</label>
+      <ng-select
+        id="yearlyFrequency"
+        formControlName="yearlyFrequency"
+        [items]="monthOptions"
+        bindLabel="labelKey"
+        bindValue="value"
+        (change)="emitChange()"
+        class="w-100">
+        <ng-template ng-label-tmp let-item="item">
+          {{ item.labelKey | translate }}
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item">
+          {{ item.labelKey | translate }}
+        </ng-template>
+      </ng-select>
+    </div>
+  </div>
+
+  <!-- Weekly Days Selector -->
+  <ng-container *ngIf="timeFrequency.value === TimeFrequency.Weekly">
+    <div class="mt-4">
+      <label class="form-label fw-semibold d-block mb-2">{{ 'cronEditor.selectDays' | translate }}</label>
+      <div class="d-flex flex-wrap gap-2">
+        <span
+          *ngFor="let day of dayOptions"
+          class="badge rounded-pill px-3 py-2 ml-1"
+          style="cursor: pointer"
+          [ngClass]="isSelected(day.value) ? 'bg-primary text-white' : 'bg-light text-dark border'"
+          (click)="setDays(day.value)">
+          {{ day.labelKey | translate }}
+        </span>
+      </div>
+    </div>
+  </ng-container>
+</form>

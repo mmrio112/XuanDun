@@ -1,0 +1,25 @@
+<div class="d-flex justify-content-start align-items-center w-100">
+  <ng-select (change)="onSelectChange($event)"
+             [(ngModel)]="standardId"
+             [clearable]="true"
+             [items]="standards"
+             [loadingText]="'common.loading' | translate"
+             [loading]="!standards"
+             [searchable]="true"
+             bindLabel="standardName"
+             bindValue="id"
+             class="w-50">
+    <ng-template ng-label-tmp let-item="item">
+      {{ item.standardName | systemMenuName }}
+    </ng-template>
+    <ng-template ng-option-tmp let-item="item">
+      {{ item.standardName | systemMenuName }}
+    </ng-template>
+  </ng-select>
+  <div class="text-blue-800 ml-3 cursor-pointer">
+           <span (click)="newStandard()">
+             <i class="icon-plus3"></i>
+             {{ 'common.add' | translate }} {{ 'common.standard' | translate }}
+           </span>
+  </div>
+</div>

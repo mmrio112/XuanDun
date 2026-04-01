@@ -1,0 +1,139 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.json.title' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <p class="font-size-base">
+      {{ 'appModule.guides.json.intro' | translate }}
+    </p>
+
+    <div class="swagger-request mt-3">
+      <div class="request-header">
+        <span class="http-method">POST</span>
+        <span class="request-url">https://{{instance}}:8080/v1/logs</span>
+      </div>
+      <div class="request-headers">
+        <div class="request-header-item">
+          <span class="header-name"><span class="text-danger-300">*</span> {{ 'appModule.guides.json.headers.connectionKeyLabel' | translate }}:</span>
+          <span class="header-value">{{mask}}</span>
+        </div>
+        <div class="request-header-item">
+          <span class="header-name"><span class="text-danger-300">*</span> {{ 'appModule.guides.json.headers.logSourceLabel' | translate }}:</span>
+          <span class="header-value">{{ 'appModule.guides.json.headers.logSourceValue' | translate }}</span>
+        </div>
+        <div class="request-header-item">
+          <span class="header-name">
+            <span class="text-danger-300">*</span>
+            {{ 'appModule.guides.json.headers.contentType' | translate }}:
+          </span>
+          <span class="header-value">application/json</span>
+        </div>
+      </div>
+      <div class="request-body">
+        <h6 class="font-weight-semibold mb-2">{{ 'appModule.guides.json.bodyTitle' | translate }}</h6>
+        <label class="font-weight-semibold mb-2">{{ 'appModule.guides.json.bodyExampleLabel' | translate }}</label>
+        <code>{{exampleCode}}</code>
+      </div>
+      <div class="response">
+        <h6 class="font-weight-semibold mb-2">{{ 'appModule.guides.json.responseTitle' | translate }}</h6>
+        <code>200 OK</code>
+        <div class="response-body mt-2">
+          <code>{{responseBody}}</code>
+        </div>
+      </div>
+      <div class="errors">
+        <h6 class="font-weight-semibold mb-2">{{ 'appModule.guides.json.errorsTitle' | translate }}</h6>
+        <div class="error-code">
+          <code>{{ 'appModule.guides.json.errors.http404Code' | translate }}</code>
+          <div class="error-description ml-2">
+            {{ 'appModule.guides.json.errors.http404Description' | translate }}
+          </div>
+        </div>
+        <div class="error-code">
+          <code>{{ 'appModule.guides.json.errors.http401Code' | translate }}</code>
+          <div class="error-description ml-2">
+            {{ 'appModule.guides.json.errors.http401Description' | translate }}
+          </div>
+        </div>
+        <div class="error-code">
+          <code>{{ 'appModule.guides.json.errors.http400Code' | translate }}</code>
+          <div class="error-description ml-2">
+            <ul class="">
+              <li>- {{ 'appModule.guides.json.errors.http400HeaderConnectionKey' | translate }}</li>
+              <li>- {{ 'appModule.guides.json.errors.http400HeaderLogSource' | translate }}</li>
+              <li>- {{ 'appModule.guides.json.errors.http400InvalidBody' | translate }}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="error-code">
+          <code>{{ 'appModule.guides.json.errors.http500Code' | translate }}</code>
+          <div class="error-description ml-2">
+            {{ 'appModule.guides.json.errors.http500Description' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <h6 class="font-weight-semibold mb-2 mt-3">{{ 'appModule.guides.json.codeExamplesTitle' | translate }}</h6>
+    <ul class="nav nav-tabs justify-content-start mt-1">
+      <li (click)="view='python'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='python'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/python.svg" class="svg-icon svg-icon-1x mr-1"></span>
+          {{ 'appModule.guides.json.tabs.python' | translate }}
+        </a>
+      </li>
+      <li (click)="view='java'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='java'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/java.svg" class="svg-icon svg-icon-1x mr-1"></span> {{ 'appModule.guides.json.tabs.java' | translate }}
+        </a>
+      </li>
+      <li (click)="view='javascript'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='javascript'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/nodejs.svg" class="svg-icon svg-icon-1x mr-1"></span> {{ 'appModule.guides.json.tabs.nodejs' | translate }}
+        </a>
+      </li>
+      <li (click)="view='golang'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='golang'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/golang.svg" class="svg-icon svg-icon-1x mr-1"></span> {{ 'appModule.guides.json.tabs.golang' | translate }}
+        </a>
+      </li>
+      <li (click)="view='bash'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='bash'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/bash.svg" class="svg-icon svg-icon-1x mr-1"></span> {{ 'appModule.guides.json.tabs.bash' | translate }}
+        </a>
+      </li>
+      <li (click)="view='powershell'" class="nav-item cursor-pointer">
+        <a [ngClass]="{'active': view==='powershell'}" class="nav-link d-flex align-items-center justify-content-start">
+          <span inlineSVG="assets/icons/code/powershell.svg" class="svg-icon svg-icon-1x mr-1"></span> {{ 'appModule.guides.json.tabs.powershell' | translate }}
+        </a>
+      </li>
+    </ul>
+    <div class="w-100" *ngIf="view === 'python'">
+      <app-utm-code-highlight [code]="pythonCode" codeType="python" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+    <div class="w-100" *ngIf="view === 'java'">
+      <app-utm-code-highlight [code]="javaCode" codeType="java" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+    <div class="w-100" *ngIf="view === 'javascript'">
+      <app-utm-code-highlight [code]="nodeJsCode" codeType="javascript" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+    <div class="w-100" *ngIf="view === 'golang'">
+      <app-utm-code-highlight [code]="golangCode" codeType="golang" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+    <div class="w-100" *ngIf="view === 'bash'">
+      <app-utm-code-highlight [code]="curlCode" codeType="bash" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+    <div class="w-100" *ngIf="view === 'powershell'">
+      <app-utm-code-highlight [code]="powershellCode" codeType="powershell" [maskSecret]="mask"
+                              [unmaskedSecret]="token"></app-utm-code-highlight>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.filebeat.title' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-warning alert-styled-right">
+      {{ 'appModule.guides.filebeat.warning' | translate }}
+    </div>
+    <ol class="setup_list ml-3">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          {{ 'appModule.guides.filebeat.step1' | translate }}
+        </p>
+        <div class="w-75 mt-3" *ngFor="let command of getCommand()">
+          <span class="font-weight-semibold mb-2">{{command.manager | translate}}</span>
+          <app-utm-code-view [code]="command.command"></app-utm-code-view>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          {{ 'appModule.guides.filebeat.step2' | translate }}
+        </p>
+        <div class="w-75 mt-3">
+          <span class="font-weight-semibold mb-2">{{ 'common.tcp' | translate }}</span>
+          <app-utm-code-view
+            code='echo "*.* @@IP_OF_YOUR_UTMSTACK_AGENT:7013" | sudo tee -a /etc/rsyslog.conf'>
+          </app-utm-code-view>
+        </div>
+        <div class="w-75 mt-3">
+          <span class="font-weight-semibold mb-2">{{ 'common.udp' | translate }}</span>
+          <app-utm-code-view
+            code='echo "*.* @IP_OF_YOUR_UTMSTACK_AGENT:7013" | sudo tee -a /etc/rsyslog.conf'>
+          </app-utm-code-view>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          {{ 'appModule.guides.filebeat.step3' | translate }}
+        </p>
+        <div class="w-75 mt-3">
+          <app-utm-code-view
+            code="sudo systemctl restart rsyslog"></app-utm-code-view>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          {{ 'appModule.guides.filebeat.step4' | translate }}
+        </p>
+        <div class="w-75 mt-3">
+          <span class="font-weight-semibold mb-2">{{ 'common.linux' | translate }}</span>
+          <app-utm-code-view
+            code="/opt/utmstack-linux-agent/log-collector-config.json"></app-utm-code-view>
+        </div>
+        <div class="w-75 mt-3">
+          <span class="font-weight-semibold mb-2">{{ 'common.windows' | translate }}</span>
+          <app-utm-code-view
+            code="C:\Program Files\UTMStack\UTMStack Agent\log-collector-config.json"></app-utm-code-view>
+        </div>
+        <img [attr.alt]="'appModule.guides.filebeatGeneric.moduleConfigAlt' | translate" class="step-img"
+             [src]="'../../../../assets/img/guides/filebeat/log-collector.png'">
+      </li>
+    </ol>
+    <!--      <li>-->
+    <!--        <p class="step-guide mb-3">-->
+    <!--          <span class="step_number">8</span>-->
+    <!--          Click on the button shown below, to activate the UTMStack features related to this integration-->
+    <!--        </p>-->
+    <!--        <app-app-module-activate-button [module]="module.LINUX_LOGS" [type]="'integration'"-->
+    <!--                                        [disabled]="false"-->
+    <!--                                        [serverId]="serverId"-->
+    <!--                                        class="mt-3">-->
+    <!--        </app-app-module-activate-button>-->
+    <!--      </li>-->
+  </div>
+</div>

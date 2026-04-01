@@ -1,0 +1,126 @@
+<div>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h1>{{ 'register.title' | translate }}</h1>
+
+      <div *ngIf="success" class="alert alert-success">
+        <strong>{{ 'register.saved' | translate }}</strong>
+        {{ 'register.checkEmail' | translate }}
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        <strong>{{ 'register.failed' | translate }}</strong>
+        {{ 'register.retryLater' | translate }}
+      </div>
+
+      <div *ngIf="errorUserExists" class="alert alert-danger">
+        <strong>{{ 'register.loginExists' | translate }}</strong>
+        {{ 'register.chooseAnotherOne' | translate }}
+      </div>
+
+      <div *ngIf="errorEmailExists" class="alert alert-danger">
+        <strong>{{ 'register.emailExists' | translate }}</strong>
+        {{ 'register.chooseAnotherOne' | translate }}
+      </div>
+
+      <div *ngIf="doNotMatch" class="alert alert-danger">
+        {{ 'register.passwordMismatch' | translate }}
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <form #registerForm="ngForm" (ngSubmit)="register()" *ngIf="!success" name="form" role="form">
+        <div class="form-group">
+          <label class="form-control-label" for="login">{{ 'register.username' | translate }}</label>
+          <input #login="ngModel" [(ngModel)]="registerAccount.login" class="form-control" id="login" maxlength="50"
+                 minlength="1" name="login"
+                 pattern="^[_.@A-Za-z0-9-]*$" [placeholder]="'register.usernamePlaceholder' | translate"
+                 required type="text">
+          <div *ngIf="login.dirty && login.invalid">
+            <small *ngIf="login.errors.required" class="form-text text-danger">
+              {{ 'validation.required' | translate }}
+            </small>
+            <small *ngIf="login.errors.minlength" class="form-text text-danger">
+              {{ 'validation.minLength' | translate:{value: 1} }}
+            </small>
+            <small *ngIf="login.errors.maxlength" class="form-text text-danger">
+              {{ 'validation.maxLength' | translate:{value: 50} }}
+            </small>
+            <small *ngIf="login.errors.pattern" class="form-text text-danger">
+              {{ 'validation.loginPattern' | translate }}
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="email">{{ 'register.email' | translate }}</label>
+          <input #email="ngModel" [(ngModel)]="registerAccount.email" class="form-control" email id="email" maxlength=254
+                 minlength=5 name="email" [placeholder]="'register.emailPlaceholder' | translate"
+                 required type="email">
+          <div *ngIf="email.dirty && email.invalid">
+            <small *ngIf="email.errors.required" class="form-text text-danger">
+              {{ 'validation.required' | translate }}
+            </small>
+            <small *ngIf="email.errors.email" class="form-text text-danger">
+              {{ 'validation.email' | translate }}
+            </small>
+            <small *ngIf="email.errors.minlength" class="form-text text-danger">
+              {{ 'validation.minLength' | translate:{value: 5} }}
+            </small>
+            <small *ngIf="email.errors.maxlength" class="form-text text-danger">
+              {{ 'validation.maxLength' | translate:{value: 254} }}
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="password">{{ 'register.password' | translate }}</label>
+          <input #password="ngModel" [(ngModel)]="registerAccount.password" class="form-control" id="password" maxlength=50
+                 minlength=4
+                 name="password" [placeholder]="'register.passwordPlaceholder' | translate"
+                 required type="password">
+          <div *ngIf="password.dirty && password.invalid">
+            <small *ngIf="password.errors.required" class="form-text text-danger">
+              {{ 'validation.required' | translate }}
+            </small>
+            <small *ngIf="password.errors.minlength" class="form-text text-danger">
+              {{ 'validation.minLength' | translate:{value: 4} }}
+            </small>
+            <small *ngIf="password.errors.maxlength" class="form-text text-danger">
+              {{ 'validation.maxLength' | translate:{value: 50} }}
+            </small>
+          </div>
+          <app-password-strength-bar [passwordToCheck]="registerAccount.password"></app-password-strength-bar>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="confirmPassword">{{ 'register.confirmPassword' | translate }}</label>
+          <input #confirmPasswordInput="ngModel" [(ngModel)]="confirmPassword" class="form-control" id="confirmPassword"
+                 maxlength=50 minlength=4
+                 name="confirmPassword" [placeholder]="'register.confirmPasswordPlaceholder' | translate"
+                 required type="password">
+          <div *ngIf="confirmPasswordInput.dirty && confirmPasswordInput.invalid">
+            <small *ngIf="confirmPasswordInput.errors.required" class="form-text text-danger">
+              {{ 'validation.required' | translate }}
+            </small>
+            <small *ngIf="confirmPasswordInput.errors.minlength" class="form-text text-danger">
+              {{ 'validation.minLength' | translate:{value: 4} }}
+            </small>
+            <small *ngIf="confirmPasswordInput.errors.maxlength" class="form-text text-danger">
+              {{ 'validation.maxLength' | translate:{value: 50} }}
+            </small>
+          </div>
+        </div>
+
+        <button [disabled]="registerForm.form.invalid" class="btn btn-primary" type="submit">
+          {{ 'register.submit' | translate }}
+        </button>
+      </form>
+      <p></p>
+      <div class="alert alert-warning">
+        <span>{{ 'register.switchToLoginPrefix' | translate }}</span>
+        <a (click)="openLogin()" class="alert-link">{{ 'register.switchToLogin' | translate }}</a>
+        <span>{{ 'register.switchToLoginSuffix' | translate }}</span><br/>
+        <span [innerHTML]="'register.defaultAccounts' | translate"></span>
+      </div>
+    </div>
+  </div>
+</div>

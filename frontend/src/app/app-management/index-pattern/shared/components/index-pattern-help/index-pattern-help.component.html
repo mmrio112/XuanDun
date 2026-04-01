@@ -1,0 +1,39 @@
+<app-utm-modal-header [name]="'appManagement.indexPattern.help.title'"></app-utm-modal-header>
+<div class="container-fluid p-3 create-task-container">
+  <div class="d-flex flex-column justify-content-start align-items-start mt-2">
+    <div class="">
+      <div class="">
+        <div class="">
+          <div class="">
+            <div class="">
+              <p class="font-weight-bold text-blue-800">
+                {{ 'appManagement.indexPattern.help.intro' | translate }}</p>
+            </div>
+          </div>
+          <hr class="">
+          <div class=""></div>
+          <dl class="">
+            <dt class="text-blue-800">{{ 'appManagement.indexPattern.help.singleTitle' | translate }}</dt>
+            <p class="">
+              {{ 'appManagement.indexPattern.help.singleBody' | translate }}
+            </p>
+            <dt class="text-blue-800 mt-3">{{ 'appManagement.indexPattern.help.multipleTitle' | translate }}</dt>
+            <p class="">
+              {{ 'appManagement.indexPattern.help.multipleBody' | translate }}
+            </p>
+            <dt class="text-blue-800 mt-3">{{ 'appManagement.indexPattern.help.customTitle' | translate }}</dt>
+            <p class="">
+              {{ 'appManagement.indexPattern.help.customBody' | translate }}
+            </p>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="activeModal.close()" class="btn utm-button bg-danger-400 mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'appManagement.indexPattern.help.close' | translate }}
+    </button>
+  </div>
+</div>

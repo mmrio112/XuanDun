@@ -1,0 +1,22 @@
+<app-utm-modal-header [name]="'compliance.deleteStandardTitle'" class="w-100" type="delete"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <div class="alert alert-warning alert-styled-right mt-2 mb-3 alert-dismissible">
+    <span class="font-weight-semibold">{{ 'common.warning' | translate }}!</span>
+    <span> {{ 'compliance.deleteStandardWarning' | translate }}</span>
+  </div>
+  <h6 [innerHTML]="'compliance.deleteStandardConfirm' | translate:{name: (standard.standardName | systemMenuName)}">
+  </h6>
+
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="deleteStandard()"
+            class="btn utm-button utm-button-danger">
+      <i class="icon-database-remove"></i>&nbsp;
+      {{ 'common.delete' | translate }}
+    </button>
+  </div>
+</div>
+

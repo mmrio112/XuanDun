@@ -1,0 +1,311 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.aws.trafficMirror.title' | translate }}
+    </h4>
+  </div>
+
+  <div class="card-body">
+    <div class="alert alert-warning alert-styled-right">
+      {{ 'appModule.guides.aws.shared.iamUserWarning' | translate }}
+    </div>
+
+    <h5 class="font-weight-semibold">
+      {{ 'appModule.guides.aws.trafficMirror.instancesTitle' | translate }}
+    </h5>
+    <p class="mt-3 font-size-base" [innerHTML]="'appModule.guides.aws.trafficMirror.instancesIntro' | translate"></p>
+
+    <h5 class="font-weight-semibold mt-3">
+      {{ 'appModule.guides.aws.trafficMirror.securityGroupRulesTitle' | translate }}
+    </h5>
+    <div class="table-responsive">
+      <table class="table table-condensed">
+        <thead>
+        <tr>
+          <th>{{ 'appModule.guides.aws.trafficMirror.table.from' | translate }}</th>
+          <th>{{ 'appModule.guides.aws.trafficMirror.table.to' | translate }}</th>
+          <th>{{ 'appModule.guides.aws.trafficMirror.table.port' | translate }}</th>
+          <th>{{ 'appModule.guides.aws.trafficMirror.table.action' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>0.0.0.0/0</td>
+          <td>{{ 'appModule.guides.aws.trafficMirror.table.probe' | translate }}</td>
+          <td>22 TCP</td>
+          <td>{{ 'appModule.guides.aws.trafficMirror.table.deny' | translate }}</td>
+        </tr>
+        <tr>
+          <td>0.0.0.0/0</td>
+          <td>{{ 'appModule.guides.aws.trafficMirror.table.probe' | translate }}</td>
+          <td>{{ 'appModule.guides.aws.trafficMirror.table.allTcpUdp' | translate }}</td>
+          <td>{{ 'appModule.guides.aws.trafficMirror.table.allow' | translate }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info alert-styled-right" [innerHTML]="'appModule.guides.aws.trafficMirror.rulesInfo' | translate">
+    </div>
+
+    <h5 class="font-weight-semibold mt-5 mb-3">
+      {{ 'appModule.guides.aws.trafficMirror.step1Title' | translate }}
+    </h5>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step1' | translate"></span>
+          <a href="https://console.aws.amazon.com/vpc/" target="_blank">
+            https://console.aws.amazon.com/vpc/
+          </a>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step2' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step3' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step4' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step5' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step6' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step7' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step8' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step9' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step1.step10' | translate"></span>
+        </p>
+      </li>
+    </ol>
+
+    <h5 class="font-weight-semibold mt-5 mb-3">
+      {{ 'appModule.guides.aws.trafficMirror.step2Title' | translate }}
+    </h5>
+    <p class="mt-3 mb-3" [innerHTML]="'appModule.guides.aws.trafficMirror.step2Intro' | translate"></p>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step1' | translate"></span>
+          <a href="https://console.aws.amazon.com/vpc/" target="_blank">
+            https://console.aws.amazon.com/vpc/
+          </a>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step2' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step3' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step4' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step5' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step6' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step7' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step8' | translate"></span>
+        </p>
+        <h6 class="font-weight-semibold mt-3 mb-3">
+          {{ 'appModule.guides.aws.trafficMirror.step2.tcpTitle' | translate }}
+        </h6>
+        <ul class="mt-3 pl-3" style="list-style-type: circle !important;">
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.ruleNumber' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.ruleAction' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.protocol' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.sourcePortRange' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.destinationPortRange' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.sourceCidrBlock' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.destinationCidrBlock' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.tcp.description' | translate"></li>
+        </ul>
+        <h6 class="font-weight-semibold mt-3 mb-3">
+          {{ 'appModule.guides.aws.trafficMirror.step2.udpTitle' | translate }}
+        </h6>
+        <ul class="mt-3 pl-3" style="list-style-type: circle !important;">
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.ruleNumber' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.ruleAction' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.protocol' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.sourcePortRange' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.destinationPortRange' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.sourceCidrBlock' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.destinationCidrBlock' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step2.udp.description' | translate"></li>
+        </ul>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step9' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step10' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step2.step11' | translate"></span>
+        </p>
+      </li>
+    </ol>
+
+    <h5 class="font-weight-semibold mt-5 mb-3">
+      {{ 'appModule.guides.aws.trafficMirror.step3Title' | translate }}
+    </h5>
+    <p class="mt-3 mb-3" [innerHTML]="'appModule.guides.aws.trafficMirror.step3Intro' | translate"></p>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step1' | translate"></span>
+          <a href="https://console.aws.amazon.com/vpc/" target="_blank">
+            https://console.aws.amazon.com/vpc/
+          </a>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step2' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step3' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step4' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step5' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step6' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step7' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step8' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step9' | translate"></span>
+        </p>
+        <ul class="mt-3 pl-3" style="list-style-type: circle !important;">
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step3.settings.sessionNumber' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step3.settings.vni' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step3.settings.packetLength' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.trafficMirror.step3.settings.filter' | translate"></li>
+        </ul>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step10' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          <span [innerHTML]="'appModule.guides.aws.trafficMirror.step3.step11' | translate"></span>
+        </p>
+      </li>
+    </ol>
+
+    <p class="font-size-base my-3">
+      {{ 'appModule.guides.shared.activateFeatures' | translate }}
+    </p>
+    <app-app-module-activate-button [module]="module.AWS_TRAFFIC_MIRROR"
+                                    [type]="'integration'" class="mt-3"
+                                    [serverId]="serverId">
+    </app-app-module-activate-button>
+  </div>
+</div>

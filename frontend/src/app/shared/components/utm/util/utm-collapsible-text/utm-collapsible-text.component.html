@@ -1,0 +1,9 @@
+<div class="collapsible-text">
+  <p [innerHTML]="getDisplayText(text)" class="text-content">
+  </p>
+
+  <button *ngIf="text.length > maxLength" class="toggle-button" (click)="toggleCollapse()">
+    {{ isCollapsed ? ('common.readMore' | translate) : ('common.readLess' | translate) }}
+  </button>
+</div>
+

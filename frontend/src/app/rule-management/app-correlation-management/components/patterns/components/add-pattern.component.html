@@ -1,0 +1,44 @@
+<app-utm-modal-header [name]="pattern ? 'ruleManagement.modal.patternEditTitle' : 'ruleManagement.modal.patternCreateTitle'"></app-utm-modal-header>
+<div class="d-flex flex-column p-3">
+    <form [formGroup]="patternForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="patternId">{{ 'common.name' | translate }}</label>
+            <input type="text" class="form-control" id="patternId" formControlName="patternId" required>
+            <div *ngIf="patternId.invalid && (patternId.dirty || patternId.touched)" class="invalid-feedback">
+                <div *ngIf="patternId.errors.required">
+                    {{ 'ruleManagement.form.nameRequired' | translate }}
+                </div>
+                <div *ngIf="patternId.errors.maxlength">
+                    {{ 'validation.maxLength' | translate:{value: 250} }}
+                </div>
+            </div>
+        </div>
+            <div class="form-group">
+                <label for="patternDefinition">{{ 'ruleManagement.form.definition' | translate }}</label>
+                <input type="text" class="form-control" id="patternDefinition" formControlName="patternDefinition" required>
+                <div *ngIf="patternDefinition.invalid && (patternDefinition.dirty || patternDefinition.touched)" class="invalid-feedback">
+                    <div *ngIf="patternDefinition.errors.required">
+                        {{ 'ruleManagement.form.definitionRequired' | translate }}
+                    </div>
+                    <div *ngIf="patternDefinition.errors.maxlength">
+                        {{ 'validation.maxLength' | translate:{value: 250} }}
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="patternDescription">{{ 'common.description' | translate }}</label>
+                <textarea class="form-control" id="patternDescription" formControlName="patternDescription"></textarea>
+            </div>
+        <div class="button-container d-flex justify-content-end mt-3">
+            <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+                <i class="icon-cancel-circle2"></i>&nbsp;
+                {{ 'common.cancel' | translate }}
+            </button>
+            <button type="submit"
+                    [disabled]="patternForm.invalid" class="btn utm-button utm-button-primary">
+                <i [ngClass]="loading ?'icon-spinner spinner':'icon-grid-alt'"></i>&nbsp;
+                {{ 'common.save' | translate }}
+            </button>
+        </div>
+    </form>
+</div>

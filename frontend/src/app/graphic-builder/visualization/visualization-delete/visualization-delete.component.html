@@ -1,0 +1,26 @@
+<app-utm-modal-header [name]="'common.deleteVisualization'" class="w-100" type="delete"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <h6 *ngIf="!multiple" class="font-weight-light">
+    {{ 'common.deleteVisualizationMessage' | translate:{name: visualization.name} }}
+  </h6>
+  <div class="d-flex flex-column align-items-start">
+    <h6 *ngIf="multiple" class="font-weight-light mb-2">
+      {{ 'common.deleteVisualizationsMessage' | translate }}
+    </h6>
+    <div *ngFor="let vis of selected" class="vis-delete">
+      <strong>{{vis.name}}</strong>
+    </div>
+  </div>
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="deleteVisualization()"
+            class="btn utm-button utm-button-danger">
+      <i class="icon-database-remove"></i>&nbsp;
+      {{ 'common.delete' | translate }}
+    </button>
+  </div>
+</div>
+

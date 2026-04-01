@@ -1,0 +1,23 @@
+---
+name: "📕 文档反馈"
+description: "反馈文档中的问题或改进建议"
+title: "（简要描述问题）"
+labels: [documentation, needs-triage]
+assignees: []
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请清晰、简洁地描述文档中的问题。
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: 相关链接
+      description: |
+        请附上受影响的文档页面链接。
+    validations:
+      required: true

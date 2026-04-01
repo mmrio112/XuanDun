@@ -1,0 +1,72 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.guides.aws.beanstalk.title' | translate }}
+    </h4>
+  </div>
+
+  <div class="card-body">
+    <div class="alert alert-warning alert-styled-right">
+      {{ 'appModule.guides.aws.shared.iamUserWarning' | translate }}
+    </div>
+
+    <p class="mt-3 font-size-base" [innerHTML]="'appModule.guides.aws.beanstalk.intro' | translate"></p>
+    <h6 class="font-weight-semibold mt-3 mb-3">
+      {{ 'appModule.guides.aws.beanstalk.consoleTitle' | translate }}
+    </h6>
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step1' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step2' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step3' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step4' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step5' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.aws.beanstalk.steps.step6' | translate"></span>
+        </p>
+        <ul class="mt-3 pl-3" style="list-style-type: circle !important;">
+          <li [innerHTML]="'appModule.guides.aws.beanstalk.steps.step6Items.logStreaming' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.beanstalk.steps.step6Items.retention' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.beanstalk.steps.step6Items.lifecycle' | translate"></li>
+          <li [innerHTML]="'appModule.guides.aws.beanstalk.steps.step6Items.sendGroupName' | translate"></li>
+        </ul>
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">7</span>
+          {{ 'appModule.guides.shared.activateFeatures' | translate }}
+        </p>
+        <app-app-module-activate-button [module]="module.AWS_BEANSTALK"
+                                        [type]="'integration'" class="mt-3"
+                                        [serverId]="serverId">
+        </app-app-module-activate-button>
+      </li>
+    </ol>
+  </div>
+</div>

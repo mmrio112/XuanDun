@@ -1,0 +1,151 @@
+<div class="w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0 text-primary">
+      {{ 'appModule.prettyNames.AZURE' | translate }}
+    </h4>
+  </div>
+  <div class="card-body">
+    <ol class="setup_list">
+      <li>
+        <p class="step-guide">
+          <span class="step_number">1</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step1' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">2</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step2' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/evenhubaccesspolicy.png"
+             width="800">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">3</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step3' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/aacess_shared_policy.png"
+             width="800">
+        <br>
+        <br>
+        <span [innerHTML]="'appModule.guides.azure.sampleConnectionStringPrimaryKey' | translate"></span>
+        <app-utm-code-view
+          [allowCopy]="false"
+          code="Endpoint=sb://utmstacksharedaccesspolicy.servicebus.windows.net/;SharedAccessKeyName=UTMStackSharedAccesspolicy;SharedAccessKey=A1xFRWsEKcS19gGPEykezcVsK4qLAcQ2K+AEhCyITzU=">
+        </app-utm-code-view>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">4</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step4' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/consumer_group.png"
+             width="600">
+        <div class="alert alert-info alert-styled-right mt-3">
+          <span [innerHTML]="'appModule.guides.azure.steps.step4Notice' | translate"></span>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">5</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step5' | translate"></span>
+        </p>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">6</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step6' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/container_name.png"
+             width="600">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">7</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step7' | translate"></span>
+        </p>
+
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/account_storage.png"
+             width="800">
+        <br>
+        <span [innerHTML]="'appModule.guides.azure.sampleConnectionString' | translate"></span>
+        <app-utm-code-view
+          [allowCopy]="false"
+          code="DefaultEndpointsProtocol=https;AccountName=utmstackstorageaccount;AccountKey=ETOPnkd/hDAWidkEpPZDiXffQPku/SZdXhPSLnfqdRTalssdEuPkZwIcouzXjCLb/xPZjzhmHfwRCGo0SBSw==;EndpointSuffix=core.windows.net">
+        </app-utm-code-view>
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">8</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step8' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/eventgrid.png"
+             width="600">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">9</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step9' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/eventsubs.png"
+             width="600">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">10</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step10' | translate"></span>
+        </p>
+        <img [attr.alt]="'appModule.guides.azure.imageAlt' | translate" class="step-img"
+             height="auto" src="../../../../assets/img/guides/azure/eventhubselection.png"
+             width="600">
+      </li>
+      <li>
+        <p class="step-guide">
+          <span class="step_number">11</span>
+          <span [innerHTML]="'appModule.guides.azure.steps.step11Intro' | translate"></span>
+        </p>
+        <ul class="mt-3 pl-3" style="list-style-type: circle !important;">
+          <li>
+            <span [innerHTML]="'appModule.guides.azure.steps.step11Fields.eventHubConnection' | translate"></span>
+          </li>
+          <li>
+            <span [innerHTML]="'appModule.guides.azure.steps.step11Fields.consumerGroup' | translate"></span>
+          </li>
+          <li>
+            <span [innerHTML]="'appModule.guides.azure.steps.step11Fields.storageContainer' | translate"></span>
+          </li>
+          <li>
+            <span [innerHTML]="'appModule.guides.azure.steps.step11Fields.storageConnection' | translate"></span>
+          </li>
+        </ul>
+        <div class="row mt-3">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <app-int-generic-group-config [moduleId]="integrationId"
+                                          (configValidChange)="configValidChange($event)"
+                                          [serverId]="serverId"></app-int-generic-group-config>
+          </div>
+        </div>
+      </li>
+      <li>
+        <p class="step-guide mb-3">
+          <span class="step_number">12</span>
+          {{ 'appModule.guides.shared.activateFeatures' | translate }}
+        </p>
+        <app-app-module-activate-button [module]="module.AZURE"
+                                        [disabled]="configValidity"
+                                        [type]="'integration'" class="mt-3"
+                                        [serverId]="serverId">
+        </app-app-module-activate-button>
+      </li>
+    </ol>
+  </div>
+</div>
+

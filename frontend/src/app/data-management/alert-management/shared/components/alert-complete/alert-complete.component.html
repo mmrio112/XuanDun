@@ -1,0 +1,48 @@
+<app-utm-modal-header [name]="status===IGNORED ? 'alert.complete.title.ignore' : 'alert.complete.title.close'" class="w-100"
+                      (closeModal)="statusClose.emit('close')"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <div *ngIf="status===IGNORED"
+       class="alert alert-warning alert-styled-right">
+    <span [innerHTML]="'alert.complete.ignoreInfo' | translate"></span>
+  </div>
+  <div *ngIf="status===CLOSED"
+       class="alert bg-success-400 text-white alert-styled-right">
+    <span class="font-weight-semibold">{{ 'alert.complete.closeInfoWarning' | translate }} </span>
+    <span>{{ 'alert.complete.closeInfo' | translate }}</span>
+  </div>
+  <div class="observations-container d-flex flex-column">
+    <label class="" for="obs">{{ 'alert.complete.observationsLabel' | translate:{count: 512 - observations.length} }}</label>
+    <textarea [(ngModel)]="observations" class="border-1 border-grey-600 form-control" id="obs" name=""
+              rows="5"></textarea>
+
+    <div class="w-10 mt-3" *ngIf="canCreateRule">
+      <div class="w-100" *ngIf="rule">
+        <div class="alert alert-warning alert-styled-right mt-3">
+      <span [innerHTML]="'alert.complete.falsePositiveInfo' | translate"></span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <p class="font-size-base">
+            {{rule.name}}
+          </p>
+          <i class="icon-cross2 cursor-pointer" (click)="rule=null"></i>
+        </div>
+      </div>
+      <span class="text-blue-800 cursor-pointer my-3" (click)="createRule()">
+      <i class="icon-stack-text"></i>
+        {{ rule ? ('alert.complete.ruleTag.edit' | translate) : ('alert.complete.ruleTag.create' | translate) }} {{ 'alert.complete.ruleTag.suffix' | translate }}
+    </span>
+    </div>
+    <div class="button-container d-flex justify-content-end mt-3">
+      <button (click)="activeModal.close();statusClose.emit('close');statusChange.emit('close')"
+              class="btn utm-button utm-button-grey mr-3">
+        <i class="icon-close2"></i>&nbsp;{{ 'common.cancel' | translate }}
+      </button>
+      <button (click)="changeStatus()" [disabled]="observations===''"
+              class="btn utm-button utm-button-primary">
+        <i [ngClass]="creating?'icon-spinner2 spinner':'icon-checkmark-circle'"></i>&nbsp;
+        {{ 'alert.complete.applyStatus' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

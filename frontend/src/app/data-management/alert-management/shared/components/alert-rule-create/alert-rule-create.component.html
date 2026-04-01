@@ -1,0 +1,165 @@
+<app-utm-modal-header [name]="action === 'update' ? ('common.updateRuleAndTag' | translate) : ('common.addRuleAndTag' | translate)"
+                      class="w-100"></app-utm-modal-header>
+<div class="container-fluid p-3" style="z-index: 99999999">
+  <div class="w-100">
+    <div *ngIf="!tags"
+         class="mb-3 d-flex justify-content-center align-items-center text-blue-800">
+      <app-utm-spinner [height]="'15px'"
+                       [label]="'common.loadingTags' | translate"
+                       [loading]="!tags"
+                       [width]="'15px'">
+      </app-utm-spinner>
+    </div>
+    <div class="d-flex justify-content-start align-items-center flex-wrap" *ngIf="tags">
+      <div *ngFor="let tag of tags" class="mb-3 mr-3">
+        <div class="cursor-pointer" [ngStyle]="{'color':tag.tagColor}">
+          <input (change)="selectValue(tag)"
+                 [attr.id]="'g-check-box-alert-tag-' + tag.id +'-'+ uuid"
+                 [checked]="isSelected(tag)"
+                 [name]="'g-check-box-alert-tag-'+  + tag.id +'-'+ uuid"
+                 [value]="tag.tagName"
+                 class="form-check-input magic-checkbox"
+                 type="checkbox">
+          <label [for]="'g-check-box-alert-tag-'+ tag.id +'-'+ uuid" class="mb-0"> {{ tag.tagName | alertTagName }}
+          </label>
+        </div>
+      </div>
+      <span (click)="addNewTag()"
+            class="mb-3 badge badge-flat border-primary text-blue-800 cursor-pointer span-small-icon">
+         <i class="icon-plus3"></i>&nbsp;{{ 'common.newTag' | translate }}
+    </span>
+    </div>
+  </div>
+
+  <!--<ng-container *ngIf="action !== 'select'">
+    <label class="pb-1">{{ 'common.alerts' | translate }}</label>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <ng-select (change)="onAlertChange($event)"
+                 (search)="onSearch($event)"
+                 (scrollToEnd)="loadMoreAlerts()"
+                 [items]="(alerts$ | async)"
+                 [loading]="loading"
+                 [trackByFn]="trackByFn"
+                 [virtualScroll]="true"
+                 bindLabel="name"
+                 class="flex-item type-select w-100"
+                 placeholder="选择一个告警">
+      </ng-select>
+    </div>
+  </ng-container>-->
+
+  <form [formGroup]="formRule">
+    <div class="form-group">
+      <label class="pb-1" for="name">{{ 'common.ruleName' | translate }}</label>
+      <input [ngClass]="inputClass.resolveClassInput(formRule.get('name'))"
+             class="border-1 border-grey-600 form-control" formControlName="name"
+             id="name"
+             name="">
+      <app-formcontrol-error [formcontrol]="formRule.get('name')" class="mb-2"></app-formcontrol-error>
+      <div *ngIf="typing"
+           class="checking-tag-name d-flex justify-content-start align-items-center mt-3 span-small-icon">
+        <i class="icon-spinner2 spinner mr-2"></i>
+        <span>{{ 'common.checkingRuleName' | translate }}</span>
+      </div>
+      <div *ngIf="exist && !typing"
+           class="checking-tag-name d-flex justify-content-start align-items-center text-danger-300 mt-3 span-small-icon">
+        <i class="icon-copy4 mr-2"></i>
+        <span>{{ 'common.ruleNameAlreadyExists' | translate }}</span>
+      </div>
+      <div *ngIf="!exist && !typing && formRule.get('name').value!==''"
+           class="checking-tag-name d-flex justify-content-start align-items-center text-blue-800 mt-3 span-small-icon">
+        <i class="icon-checkmark-circle mr-2"></i>
+        <span>{{ 'common.ruleNameValid' | translate }}</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="pb-1" for="description">{{ 'common.description' | translate }}
+        ({{ 512 - formRule.get('description').value.length }})</label>
+      <textarea [ngClass]="inputClass.resolveClassInput(formRule.get('description'))"
+                class="border-1 border-grey-600 form-control" formControlName="description"
+                id="description"
+                name=""
+                rows="2"></textarea>
+      <app-formcontrol-error [formcontrol]="formRule.get('description')"></app-formcontrol-error>
+    </div>
+
+    <div *ngIf="isFalsePositive()" class="w-100">
+      <div class="alert bg-info-400 text-white alert-styled-right mt-3">
+      <span>{{ 'common.falsePositiveRuleInfo' | translate }}</span>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-start align-items-center mt-3">
+        <span (click)="viewFieldDetail=!viewFieldDetail"
+              class="text-center cursor-pointer">
+                <i [ngClass]="viewFieldDetail?'icon-arrow-up32':'icon-arrow-down32'"></i>
+        <span class="font-weight-semibold">{{ 'common.viewRuleFields' | translate }}</span>&nbsp;
+    </span>&nbsp;
+    </div>
+    <div *ngIf="viewFieldDetail" class="alert-history mt-2">
+      <div formArrayName="conditions">
+        <div class="d-flex justify-content-between align-items-center pb-2"
+             *ngFor="let condition of ruleConditions.controls; let i = index" [formGroupName]="i">
+          <span *ngIf="action === 'select'"
+                class="text-blue-800 rule-label">{{ getFieldName(condition.get('field').value) | translate }}:&nbsp;</span>
+          <ng-select *ngIf="action !== 'select'"
+                     formControlName="field"
+                     [clearable]="false"
+                     [items]="fields"
+                     [loadingText]="'common.loadingFields' | translate"
+                     [loading]="!operators"
+                     [searchable]="true"
+                     bindLabel="label"
+                     class="rule-operator"
+                     dropdownPosition="top"
+                     bindValue="field"
+                     id="fields">
+            <ng-template ng-label-tmp let-item="item">
+              {{ item.label | translate }}
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              {{ item.label | translate }}
+            </ng-template>
+          </ng-select>
+          <ng-select
+            formControlName="operator"
+            [clearable]="false"
+            [items]="getOperators(condition.get('field').value)"
+            [loadingText]="'common.loadingOperators' | translate"
+            [loading]="!operators"
+            [searchable]="true"
+            bindLabel="name"
+            class="rule-operator"
+            dropdownPosition="top"
+            bindValue="operator"
+            id="operators">
+          </ng-select>
+          <input formControlName="value"
+            [style.visibility]="condition.get('operator').value == ElasticOperatorsEnum.EXIST || condition.get('operator').value == ElasticOperatorsEnum.DOES_NOT_EXIST ? 'hidden' : 'visible'"
+             class="form-control">
+          <i *ngIf="ruleConditions.length > 1" class="icon-cross2 cursor-pointer ml-3" [ngbTooltip]="'common.deleteFilterField' | translate"
+             placement="left"
+             (click)="removeRuleCondition(i)"></i>
+        </div>
+        <div *ngIf="action != 'select'" class="d-flex justify-content-end mt-2">
+          <button class="btn utm-button btn-success align-self-end" (click)="addRuleCondition()">
+            <i class="icon-plus22"></i>&nbsp;
+            {{ 'common.addRuleCondition' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="saveRule()" class="btn utm-button utm-button-primary"
+            [disabled]="!formRule.valid || exist || selected.length === 0">
+      <i class="icon-stack-text"></i>&nbsp;
+      {{ action === 'update' ? ('common.updateRuleAndTag' | translate) : ('common.addRuleAndTag' | translate) }}
+    </button>
+  </div>
+</div>

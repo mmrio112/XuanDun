@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title th:text="#{email.activation.title}">UtmStack 账号激活</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link rel="shortcut icon" th:href="@{|${baseUrl}/favicon.ico|}" />
+    </head>
+    <body>
+        <p th:text="#{email.activation.greeting(${user.login})}">
+            您好
+        </p>
+        <p th:text="#{email.creation.text1}">
+            您的 UtmStack 账号已创建，请点击下方链接设置密码：
+        </p>
+        <p>
+            <a th:with="url=(@{|${baseUrl}/reset/finish?key=${user.resetKey}|})" th:href="${url}"
+            th:text="${url}">激活链接</a>
+        </p>
+        <p>
+            <span th:text="#{email.activation.text2}">祝好，</span>
+            <br/>
+            <em th:text="#{email.signature}">UtmStack 团队。</em>
+        </p>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+<app-utm-modal-header [name]="'adSchedule.deleteTitle' | translate" class="w-100" type="delete"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <h6 [innerHTML]="'adSchedule.deleteMessage' | translate:{name: schedule.name}">
+  </h6>
+
+  <div class="button-container d-flex justify-content-end mt-4">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="deleteSchedule()"
+            class="btn utm-button utm-button-danger">
+      <i class="icon-database-remove"></i>&nbsp;
+      {{ 'common.delete' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<app-utm-modal-header [name]="'appManagement.notifications.emailRequiredTitle'" class="w-100"></app-utm-modal-header>
+<div class="container-fluid p-3">
+  <h6>
+    {{ 'appManagement.notifications.emailRequiredMessage' | translate }}
+  </h6>
+  <div class="button-container d-flex justify-content-end mt-4">
+    <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+      <i class="icon-cancel-circle2"></i>&nbsp;
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button (click)="activeModal.close()" [routerLink]= "['/app-management/settings/application-config']" [queryParams]="{'id': section.sectionId}"
+            class="btn utm-button utm-button-danger">
+      {{ 'appManagement.notifications.goToSettings' | translate }}
+    </button>
+  </div>
+</div>

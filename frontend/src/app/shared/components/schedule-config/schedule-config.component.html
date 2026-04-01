@@ -1,0 +1,49 @@
+<div class="schedule-config-container">
+  <div class="mb-4">
+    <label class="fw-semibold text-dark mb-2 d-block">{{ 'scheduleConfig.daysTitle' | translate }}</label>
+    <div class="d-flex flex-wrap gap-2">
+      <a *ngFor="let day of days"
+              (click)="toggleDay(day.number)"
+              [class.active]="isDaySelected(day.number)"
+              class="day-link"
+              [attr.aria-pressed]="isDaySelected(day.number)">
+        {{ day.shortLabelKey | translate }}
+      </a>
+    </div>
+  </div>
+
+  <div style="max-width: 500px" class="mb-4">
+    <label class="fw-semibold text-dark mb-2 d-block">{{ 'scheduleConfig.timeRangeTitle' | translate }}</label>
+    <div class="card p-3 border rounded">
+      <div class="d-flex gap-3 align-items-end">
+        <div class="flex-grow-1">
+          <label for="startTime" class="form-label text-muted small d-block mb-2">{{ 'scheduleConfig.startTime' | translate }}</label>
+          <ngb-timepicker [(ngModel)]="config.startTime"
+                          (ngModelChange)="onTimeChange()"
+                          id="startTime">
+          </ngb-timepicker>
+        </div>
+        <span class="fw-bold text-secondary mb-2">—</span>
+        <div class="flex-grow-1">
+          <label for="endTime" class="form-label text-muted small d-block mb-2">{{ 'scheduleConfig.endTime' | translate }}</label>
+          <ngb-timepicker [(ngModel)]="config.endTime"
+                          (ngModelChange)="onTimeChange()"
+                          id="endTime">
+          </ngb-timepicker>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 p-2 border rounded bg-light">
+    <small class="text-muted">
+      <strong>{{ config.days.length > 0 ? ('scheduleConfig.schedule' | translate) : ('scheduleConfig.noDaysSelected' | translate) }}</strong>
+      <span *ngIf="config.days.length > 0" class="ms-2">
+        <ng-container *ngFor="let day of getSelectedDays(); let last = last">
+          {{ day.shortLabelKey | translate }}<span *ngIf="!last">, </span>
+        </ng-container>
+        • {{ formatTime(config.startTime) }} - {{ formatTime(config.endTime) }}
+      </span>
+    </small>
+  </div>
+</div>

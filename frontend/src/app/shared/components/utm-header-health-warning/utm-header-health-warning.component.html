@@ -1,0 +1,20 @@
+<ng-container *ngIf="clusterHealth$ | async as clusterHealth">
+  <div *ngIf="(clusterHealth && clusterHealth.diskUsedPercent > 75) && show"
+       class="card alpha-danger border-danger card-health-warning shadow" style="opacity: 1; max-width: none;">
+    <div class="card-body p-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="modal-title">{{ 'common.systemHealthTitle' | translate }}</h6>
+        <button (click)="hide()" [attr.aria-label]="'common.close' | translate"
+                class="close button-close" data-dismiss="modal"
+                type="button">
+          <div class="close-modal-icon"></div>
+        </button>
+      </div>
+      <p [innerHTML]="'common.systemHealthMessage' | translate:{
+        diskUsedPercent: clusterHealth.diskUsedPercent,
+        diskUsed: clusterHealth.diskUsed,
+        diskTotal: clusterHealth.diskTotal
+      }"></p>
+    </div>
+  </div>
+</ng-container>

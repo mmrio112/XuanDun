@@ -1,0 +1,88 @@
+<app-utm-modal-header [name]="edit ? 'scannerConfig.portCreate.editTitle' : 'scannerConfig.portCreate.newTitle'" class="w-100"></app-utm-modal-header>
+<div class="container-fluid p-2 create-task-container">
+  <div class="task-form-container d-flex flex-column p-3">
+    <form [formGroup]="formPortList" action="" class="form">
+      <div class="form-group">
+        <label class="pb-1" for="name">{{ 'common.name' | translate }}</label>
+        <input [ngClass]="inputClass.resolveClassInput(formPortList.get('name'))" class="border-1 border-grey-600 form-control" formControlName="name" id="name"
+               name="">
+        <app-formcontrol-error [formcontrol]="formPortList.get('name')"></app-formcontrol-error>
+      </div>
+
+      <div class="form-group">
+        <label class="pb-1" for="comment">{{ 'common.comment' | translate }}</label>
+        <textarea [ngClass]="inputClass.resolveClassInput(formPortList.get('comment'))"
+                  class="border-1 border-grey-600 form-control" formControlName="comment"
+                  id="comment"
+                  name=""
+                  rows="2">
+        </textarea>
+        <app-formcontrol-error [formcontrol]="formPortList.get('comment')"></app-formcontrol-error>
+      </div>
+      <!--ranges-->
+      <div class="utm-box-container mt-4 p-3 border-1 border-blue-800 position-relative">
+        <span class="p-1 utm-box-span">
+          <i class="icon-list-numbered"></i>
+         {{ 'common.tcp' | translate }}
+        </span>
+        <div class="d-flex justify-content-start align-items-center">
+          <span class="ml-3 mr-1">{{ 'scannerConfig.portCreate.ports' | translate }}</span>
+          <input [ngClass]="inputClass.resolveClassInput(formPortList.get('tcpSingle'))"
+                 class="border-1 border-grey-600 form-control" formControlName="tcpSingle" id="port1" name=""
+                 style="padding: 5px;"
+                 type="text">
+          <div class="add-action-form ml-3">
+           <span [ngbTooltip]="'scannerConfig.portCreate.portTooltip' | translate" placement="bottom"
+                 tooltipClass="utm-tooltip">
+             <i class="icon-question3"></i>
+           </span>
+          </div>
+        </div>
+        <div class="error-container pl-3">
+          <app-formcontrol-error [formcontrol]="formPortList.get('tcpSingle')"></app-formcontrol-error>
+        </div>
+      </div>
+      <div class="utm-box-container mt-4 p-3 border-1 border-blue-800 position-relative">
+        <span class="p-1 utm-box-span">
+          <i class="icon-list-numbered"></i>
+         {{ 'common.udp' | translate }}
+        </span>
+        <div class="d-flex justify-content-start align-items-center">
+          <span class="ml-3 mr-1">{{ 'scannerConfig.portCreate.ports' | translate }}</span>
+          <input [ngClass]="inputClass.resolveClassInput(formPortList.get('udpSingle'))"
+                 class="border-1 border-grey-600 form-control" formControlName="udpSingle" id="port" name=""
+                 style="padding: 5px;"
+                 type="text">
+          <div class="add-action-form ml-3">
+            <span [ngbTooltip]="'scannerConfig.portCreate.portTooltip' | translate" placement="bottom"
+                  tooltipClass="utm-tooltip">
+             <i class="icon-question3"></i>
+           </span>
+          </div>
+        </div>
+        <div class="error-container pl-3">
+          <app-formcontrol-error [formcontrol]="formPortList.get('udpSingle')"></app-formcontrol-error>
+        </div>
+      </div>
+    </form>
+
+    <div class="button-container d-flex justify-content-end mt-3">
+      <button (click)="activeModal.close()" class="btn utm-button utm-button-grey mr-3">
+        <i class="icon-cancel-circle2"></i>&nbsp;
+        {{ 'common.cancel' | translate }}
+      </button>
+      <button (click)="createPort()"
+              *ngIf="!edit" [disabled]="!formPortList.valid || creating" class="btn utm-button utm-button-primary">
+        <i [ngClass]="creating?'icon-spinner2 spinner':'icon-database-insert'"></i>&nbsp;
+        {{ 'common.save' | translate }}
+      </button>
+      <button (click)="editPort()"
+              *ngIf="edit" [disabled]="!formPortList.valid || creating" class="btn utm-button utm-button-primary">
+        <i [ngClass]="creating?'icon-spinner2 spinner':'icon-database-edit2'"></i>&nbsp;
+        {{ 'common.edit' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+

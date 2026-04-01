@@ -1,0 +1,49 @@
+<div class="card w-100 h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h6 class="card-title mb-0 text-uppercase label-header">
+      {{ 'appManagement.rollover.pageTitle' | translate }}
+    </h6>
+    <div class="header-elements">
+      <button (click)="saveRollover()"
+              [disabled]="days==null"
+              class="btn utm-button utm-button-primary">
+        <i [ngClass]="saving?'icon-spinner2 spinner':'icon-database-time2'" class="ml-2"></i>
+        {{ saving ? ('appManagement.rollover.savingButton' | translate) : ('appManagement.rollover.saveButton' | translate) }}
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div *ngIf="rollover" class="w-100">
+      <app-utm-toggle (toggleChange)="rollover.snapshotActive = $event"
+                      [active]="rollover.snapshotActive"
+                      [label]="'appManagement.rollover.activeSnapshot'"></app-utm-toggle>
+
+      <div class="alert alert-info alert-styled-right mb-2 mt-4">
+        {{ 'appManagement.rollover.description' | translate }}
+      </div>
+
+      <div class="form-group w-25 mb-4">
+        <label class="pb-1 span-small-icon d-flex justify-content-between align-items-center"
+               for="delete">
+          {{ 'appManagement.rollover.deleteDays' | translate }}
+        </label>
+        <div class="input-group">
+          <input #deleteModel="ngModel"
+                 [(ngModel)]="days"
+                 class="form-control"
+                 id="delete"
+                 required type="number">
+          <span class="input-group-append">
+												<span class="input-group-text">{{ 'appManagement.rollover.daysSuffix' | translate }}</span>
+          </span>
+        </div>
+        <span *ngIf="!deleteModel.valid" class="text-danger font-size-sm mt-2">{{ 'appManagement.rollover.daysRequired' | translate }}</span>
+      </div>
+    </div>
+    <div *ngIf="loading" class="w-100 h-100 d-flex justify-content-center align-items-center">
+      <app-utm-spinner [label]="'appManagement.rollover.loading'" [loading]="loading"></app-utm-spinner>
+    </div>
+
+  </div>
+</div>
+

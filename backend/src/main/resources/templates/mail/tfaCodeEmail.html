@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{email.tfa.title}">UtmStack 两步验证验证码</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+</head>
+<body>
+<p th:text="#{email.tfa.greeting(${user.login})}">
+</p>
+<p>
+    <span th:text="#{email.tfa.text1}">这是下一步身份验证所需的验证码。该验证码仅在 5 分钟内有效。</span>
+</p>
+<p th:text="${tfaCode}">
+</p>
+<p>
+    <span th:text="#{email.tfa.text2}">祝好，</span>
+    <br/>
+    <em th:text="#{email.signature}">UtmStack 团队。</em>
+</p>
+</body>
+</html>

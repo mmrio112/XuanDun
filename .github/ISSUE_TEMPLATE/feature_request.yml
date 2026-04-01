@@ -1,0 +1,47 @@
+---
+name: "🚀 功能建议"
+description: "为这个项目提出一个想法"
+title: "（简要描述建议）"
+labels: [enhancement, needs-triage]
+assignees: []
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 功能说明
+      description: 请清晰、简洁地描述你希望新增或改进的功能。
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 使用场景
+      description: |
+        为什么需要这个功能？例如：“我总是因为……而感到困扰”
+    validations:
+        required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议方案
+      description: |
+        建议如何实现该功能。请尽量包含原型、临时方案、草图或参考实现。
+    validations:
+      required: false
+  - type: textarea
+    id: other
+    attributes:
+      label: 其他信息
+      description: |
+        任何你考虑过的替代方案、详细说明、堆栈信息、相关 issue、上下文链接等。
+    validations:
+      required: false
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认事项
+      options:
+        - label: 我愿意参与实现这个功能
+          required: false
+        - label: 该功能可能引入破坏性变更
+          required: false

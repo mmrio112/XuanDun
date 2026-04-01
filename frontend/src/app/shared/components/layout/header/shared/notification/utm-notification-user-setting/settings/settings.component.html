@@ -1,0 +1,84 @@
+<app-utm-modal-header [name]="'common.profileSettings' | translate"></app-utm-modal-header>
+<div class="p-3">
+  <form #settingsForm="ngForm" (ngSubmit)="save()" *ngIf="settingsAccount"
+        name="form" novalidate role="form">
+    <div class="form-group">
+      <label class="" for="firstName">{{ 'settings.firstName' | translate }}</label>
+      <input #firstNameInput="ngModel" [(ngModel)]="settingsAccount.firstName" class="form-control" id="firstName"
+             maxlength="50"
+             minlength="1" name="firstName" required
+             type="text">
+      <div *ngIf="firstNameInput.dirty && firstNameInput.invalid">
+        <small *ngIf="firstNameInput.errors.required" class="form-text text-danger">
+          {{ 'validation.required' | translate }}
+        </small>
+        <small *ngIf="firstNameInput.errors.minlength" class="form-text text-danger">
+          {{ 'validation.minLength' | translate:{value: 1} }}
+        </small>
+        <small *ngIf="firstNameInput.errors.maxlength" class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 50} }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="" for="lastName">{{ 'settings.lastName' | translate }}</label>
+      <input #lastNameInput="ngModel" [(ngModel)]="settingsAccount.lastName" class="form-control" id="lastName"
+             maxlength="50"
+             minlength="1" name="lastName" required type="text">
+      <div *ngIf="lastNameInput.dirty && lastNameInput.invalid">
+        <small *ngIf="lastNameInput.errors.required" class="form-text text-danger">
+          {{ 'validation.required' | translate }}
+        </small>
+        <small *ngIf="lastNameInput.errors.minlength" class="form-text text-danger">
+          {{ 'validation.minLength' | translate:{value: 1} }}
+        </small>
+        <small *ngIf="lastNameInput.errors.maxlength" class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 50} }}
+        </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="" for="email">{{ 'settings.email' | translate }}</label>
+      <input #emailInput="ngModel" [(ngModel)]="settingsAccount.email" class="form-control" email id="email"
+             maxlength="254" minlength="5" name="email" required
+             type="email">
+      <div *ngIf="emailInput.dirty && emailInput.invalid">
+        <small *ngIf="emailInput.errors.required" class="form-text text-danger">
+          {{ 'validation.required' | translate }}
+        </small>
+        <small *ngIf="emailInput.errors.email" class="form-text text-danger">
+          {{ 'validation.email' | translate }}
+        </small>
+        <small *ngIf="emailInput.errors.minlength" class="form-text text-danger">
+          {{ 'validation.minLength' | translate:{value: 5} }}
+        </small>
+        <small *ngIf="emailInput.errors.maxlength" class="form-text text-danger">
+          {{ 'validation.maxLength' | translate:{value: 254} }}
+        </small>
+          <small *ngIf="emailInput.errors.emailInUse"
+                 class="form-text text-danger">
+            {{ 'validation.emailInUse' | translate }}
+          </small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="" for="langKey">{{ 'common.language' | translate }}</label>
+      <select #langKeyInput="ngModel" [(ngModel)]="settingsAccount.langKey" class="form-control" id="langKey"
+              name="langKey" required>
+        <option *ngFor="let language of languages" [ngValue]="language.value">
+          {{ language.label | translate }}
+        </option>
+      </select>
+    </div>
+    <div class="w-100 pt-2 d-flex justify-content-end">
+      <button (click)="activeModal.close()"
+              class="btn utm-button utm-button-grey mr-3">
+        {{ 'common.cancel' | translate }}
+      </button>
+      <button [disabled]="settingsForm.form.invalid" class="btn utm-button utm-button-primary" type="submit">
+        <i class="icon-user-check"></i>&nbsp;{{ 'common.save' | translate }}
+      </button>
+    </div>
+  </form>
+
+</div>

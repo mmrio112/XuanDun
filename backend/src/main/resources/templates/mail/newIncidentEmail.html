@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <title th:text="#{report.incident.title}">UtmStack 新事件通知</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link rel="shortcut icon" th:href="@{|${baseUrl}/favicon.ico|}"/>
+</head>
+
+<body>
+<div>
+    <h1 style="font-family:Roboto, sans-serif;">
+        <b style="color: black">UTM</b>
+        <b style="color: #0d47a1; position: absolute">STACK</b>
+    </h1>
+</div>
+<p style="font-family: Roboto, sans-serif; background: #232f3e; padding: 5px 5px; color: #fff;"
+   th:text="#{email.incident.summary}">
+</p>
+<table>
+    <thead>
+    <tr>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <tr th:if="${orgName != null && !#strings.isEmpty(orgName)}" style="font-family:Roboto, sans-serif;font-size: 13px">
+        <td style="font-weight: bold;vertical-align: top;" th:text="#{email.incident.organization}"></td>
+        <td style="vertical-align: top;" th:text="${orgName}"></td>
+    </tr>
+
+    <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+        <td style="font-weight: bold;vertical-align: top;" th:text="#{email.incident.name}"></td>
+        <td style="vertical-align: top;"
+            th:text="| [${incident.getId()}] ${incident.getIncidentName()}|"></td>
+    </tr>
+
+    <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+        <td style="font-weight: bold;vertical-align: top;" th:text="#{email.incident.description}"></td>
+        <td style="vertical-align: top;" th:text="${incident.getIncidentDescription()}"></td>
+    </tr>
+
+    <tr style="font-family:Roboto, sans-serif;font-size: 13px">
+        <td style="font-weight: bold;vertical-align: top;" th:text="#{report.threat.severity}"></td>
+        <td style="vertical-align: top;" th:switch="${incident.getIncidentSeverity()}">
+            <span th:case="1" th:text="#{email.severity.low}">Low</span>
+            <span th:case="2" th:text="#{email.severity.medium}">Medium</span>
+            <span th:case="3" th:text="#{email.severity.high}">High</span>
+            <span th:case="*" th:text="#{email.severity.unknown}">Unknown</span>
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+
+<div style="padding: 0 1%;margin-top: 20px; margin-bottom: 20px">
+    <div style="font-family:Roboto, sans-serif;font-size: 13px">
+        <p th:text="#{email.incident.clickToView(${incident.getIncidentName()})}"></p>
+        <a target="_blank" style="cursor: pointer; color: #0d47a1"
+           th:href="@{|${baseUrl}/incident/view?incidentId=${incident.getId()}|}"
+           th:text="#{email.incident.viewDetail}">查看事件详情</a>
+    </div>
+</div>
+
+<p style="font-family: Roboto, sans-serif; background: #232f3e; padding: 5px 5px; color: #fff;">
+    <span th:text="#{email.incident.relatedAlerts}">相关告警</span>
+</p>
+
+<div style="padding: 0 1%;" th:each="alert: ${alerts}">
+    <div th:insert="mail/fragments/alert-detail-fragment.html :: alert-detail"></div>
+    <hr>
+</div>
+
+<div style="padding: 0 1%;">
+    <div style="font-family:Roboto, sans-serif;font-size: 13px">
+        <p th:text="#{email.regards}"></p>
+        <p>
+            <em th:text="#{email.signature}">UtmStack 团队。</em><br>
+            <a th:href="${baseUrl}" th:text="'utmstack.com'"></a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

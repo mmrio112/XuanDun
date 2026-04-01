@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="user">
+      <h5 class="card-title label-header mb-0 label-header">{{ 'userManagement.detailTitle' | translate:{login: user.login} }}</h5>
+      <dl class="row-md jh-entity-details">
+        <dt><span>{{ 'userManagement.login' | translate }}</span></dt>
+        <dd>
+          <span>{{user.login}}</span>
+          <jhi-boolean
+            [value]="user.activated"
+            [textFalse]="'userManagement.deactivated' | translate"
+            [textTrue]="'userManagement.activated' | translate">
+          </jhi-boolean>
+        </dd>
+        <dt><span>{{ 'userManagement.firstName' | translate }}</span></dt>
+        <dd>{{user.firstName}}</dd>
+        <dt><span>{{ 'userManagement.lastName' | translate }}</span></dt>
+        <dd>{{user.lastName}}</dd>
+        <dt><span>{{ 'userManagement.email' | translate }}</span></dt>
+        <dd>{{user.email}}</dd>
+        <dt><span>{{ 'common.createdBy' | translate }}</span></dt>
+        <dd>{{user.createdBy}}</dd>
+        <dt><span>{{ 'userManagement.createdDate' | translate }}</span></dt>
+        <dd>{{user.createdDate | date:'dd/MM/yy HH:mm' :'UTC'}}</dd>
+        <dt><span>{{ 'userManagement.modifiedBy' | translate }}</span></dt>
+        <dd>{{user.lastModifiedBy}}</dd>
+        <dt><span>{{ 'userManagement.modifiedDate' | translate }}</span></dt>
+        <dd>{{user.lastModifiedDate | date:'dd/MM/yy HH:mm':'UTC'}}</dd>
+        <dt><span>{{ 'userManagement.profiles' | translate }}</span></dt>
+        <dd>
+          <ul class="list-unstyled">
+            <li *ngFor="let authority of user.authorities">
+              <span class="badge badge-info">{{authority}}</span>
+            </li>
+          </ul>
+        </dd>
+      </dl>
+      <button class="btn btn-info"
+              routerLink="../../"
+              type="button">
+        <i class="icon-arrow-left2"></i>&nbsp;{{ 'common.back' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

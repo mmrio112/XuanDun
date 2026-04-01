@@ -1,0 +1,80 @@
+<div class="p-3">
+  <div class="d-flex flex-column lockup">
+    <div class="reverse d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'common.name' | translate }}:&nbsp;</span>
+      <span class="">
+        {{target.name}}
+      </span>
+    </div>
+    <div class="reverse d-flex mt-3">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'common.hosts' | translate }}:&nbsp;</span>
+      <span class="">
+        {{target.hosts}}
+      </span>
+    </div>
+    <div class="reverse d-flex mt-3">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'common.portList' | translate }}:&nbsp;</span>
+      <span class="">
+        {{ target.portList.name | scannerDisplayName:'portList' }}
+      </span>
+    </div>
+    <div class="reverse mt-3 d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.excludeHosts' | translate }}:&nbsp;</span>
+      <span class="">
+                        {{target.excludeHosts}}
+                      </span>
+    </div>
+    <div class="reverse mt-3 d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.maxHosts' | translate }}:&nbsp;</span>
+      <span class="">
+                        {{target.maxHosts}}
+                      </span>
+    </div>
+  </div>
+  <div class="d-flex flex-column lockup mt-3">
+    <div class="reverse d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.reverseLookupUnify' | translate }}:&nbsp;</span>
+      <span [ngClass]="target.reverseLookupUnify==='0'?'badge-info':'badge-success'"
+            class="badge badge">
+                        {{target.reverseLookupUnify === '0' ? ('common.no' | translate) : ('common.yes' | translate)}}
+                      </span>
+    </div>
+    <div class="reverse mt-3 d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.reverseLookupOnly' | translate }}:&nbsp;</span>
+      <span [ngClass]="target.reverseLookupOnly==='0'?'badge-info':'badge-success'"
+            class="badge badge">
+                        {{target.reverseLookupOnly === '0' ? ('common.no' | translate) : ('common.yes' | translate)}}
+                      </span>
+    </div>
+    <div class="reverse mt-3 d-flex">
+      <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.aliveTests' | translate }}:&nbsp;</span>
+      <span class="">
+        {{ target.aliveTests | scannerDisplayName:'aliveTest' }}
+      </span>
+    </div>
+  </div>
+  <div class="d-flex flex-column credentials mt-3">
+    <div class="utm-box p-3 border-1 border-blue-800 position-relative"
+         style="min-width: 130px">
+                      <span class="p-1 utm-box-label span-small-icon">
+                       <i class="icon-lock2"></i>{{ 'scannerConfig.targetDetail.credentials' | translate }}</span>
+      <div class="ssh mt-3 d-flex">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.ssh' | translate }}:&nbsp;</span>
+        <span class="">
+                        {{resolveSshCredential()}}
+        </span>
+      </div>
+      <div class="smb mt-3 d-flex">
+        <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'scannerConfig.targetDetail.smb' | translate }}:&nbsp;</span>
+        <span class="">
+                        {{target.smbCredential.name}}
+        </span>
+      </div>
+
+    </div>
+  </div>
+  <div class="d-flex justify-content-start align-items-start comment mt-3">
+    <span class="text-blue-800 font-weight-light has-minimum-width">{{ 'common.comment' | translate }}:</span>
+    <p>{{target.comment}}</p>
+  </div>
+</div>

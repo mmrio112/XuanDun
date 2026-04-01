@@ -1,0 +1,89 @@
+<div class="date-histogram-container w-100">
+  <form [formGroup]="formDateHistogram">
+    <div class="mt-3">
+      <app-utm-toggle (toggleChange)="showCustom=$event" [active]="false"
+                      label="graphicBuilder.chartBuilder.dateHistogram.customInterval"></app-utm-toggle>
+    </div>
+    <div *ngIf="!showCustom" class="d-flex flex-column flex-grow-1 mt-3">
+      <label class="pb-1 font-weight-semibold" for="field">{{ 'graphicBuilder.chartBuilder.dateHistogram.minimumInterval' | translate }}</label>
+      <ng-select [clearable]="false"
+                 [items]="intervals"
+                 [ngClass]="inputClass.resolveClassInput(formDateHistogram.get('interval'))"
+                 [searchable]="true"
+                 bindLabel="label"
+                 bindValue="interval"
+                 formControlName="interval"
+                 id="field">
+        <ng-template ng-label-tmp let-item="item">
+          {{ item.label | translate }}
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item">
+          {{ item.label | translate }}
+        </ng-template>
+      </ng-select>
+    </div>
+    <div *ngIf="showCustom" class="d-flex flex-column flex-grow-1 mt-3">
+      <label class="pb-1 font-weight-semibold" for="custom">{{ 'graphicBuilder.chartBuilder.dateHistogram.fixedInterval' | translate }}</label>
+      <input [ngClass]="inputClass.resolveClassInput(formDateHistogram.get('interval'))" class="form-control"
+             formControlName="interval"
+             id="custom">
+      <span [ngbPopover]="helpContent"
+            [popoverTitle]="helpTitle"
+            autoClose="outside"
+            class="text-blue-800 medium-icon mt-2 cursor-pointer"
+            container="body"
+            placement="auto"
+            popoverClass="utm-popover"
+            triggers="click">
+       {{ 'graphicBuilder.chartBuilder.dateHistogram.showFixedIntervalHelp' | translate }} <i class="icon-question3"></i>
+      </span>
+    </div>
+
+    <!--    <div class="mt-3">-->
+    <!--      <app-utm-toggle label="Drop partial buckets"></app-utm-toggle>-->
+    <!--    </div>-->
+  </form>
+</div>
+
+<ng-template #helpContent>
+  <div class="section">
+    <p [innerHTML]="'graphicBuilder.chartBuilder.dateHistogram.help.fixedIntervalConfiguredWith' | translate"></p>
+    <p>{{ 'graphicBuilder.chartBuilder.dateHistogram.help.calendarAwareComparison' | translate }}</p>
+    <p>{{ 'graphicBuilder.chartBuilder.dateHistogram.help.monthWarning' | translate }}</p>
+    <p>{{ 'graphicBuilder.chartBuilder.dateHistogram.help.acceptedUnitsIntro' | translate }}</p>
+    <div class="variablelist">
+      <dl class="variablelist">
+        <dt>
+          <span class="term">{{ 'graphicBuilder.chartBuilder.dateHistogram.help.milliseconds' | translate }}</span>
+        </dt>
+        <dt>
+          <span class="term">{{ 'graphicBuilder.chartBuilder.dateHistogram.help.seconds' | translate }}</span>
+        </dt>
+        <dd>
+          {{ 'graphicBuilder.chartBuilder.dateHistogram.help.secondsDescription' | translate }}
+        </dd>
+        <dt>
+          <span class="term">{{ 'graphicBuilder.chartBuilder.dateHistogram.help.minutes' | translate }}</span>
+        </dt>
+        <dd>
+          {{ 'graphicBuilder.chartBuilder.dateHistogram.help.minutesDescription' | translate }}
+        </dd>
+        <dt>
+          <span class="term">{{ 'graphicBuilder.chartBuilder.dateHistogram.help.hours' | translate }}</span>
+        </dt>
+        <dd>
+          {{ 'graphicBuilder.chartBuilder.dateHistogram.help.hoursDescription' | translate }}
+        </dd>
+        <dt>
+          <span class="term">{{ 'graphicBuilder.chartBuilder.dateHistogram.help.days' | translate }}</span>
+        </dt>
+        <dd>
+          {{ 'graphicBuilder.chartBuilder.dateHistogram.help.daysDescription' | translate }}
+        </dd>
+      </dl>
+    </div>
+  </div>
+</ng-template>
+<ng-template #helpTitle>
+  <h6 class="font-weight-light">{{ 'graphicBuilder.chartBuilder.dateHistogram.fixedIntervals' | translate }}</h6>
+</ng-template>

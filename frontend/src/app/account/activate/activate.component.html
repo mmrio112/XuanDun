@@ -1,0 +1,15 @@
+<div>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h1>{{ 'activate.title' | translate }}</h1>
+      <div *ngIf="success" class="alert alert-success">
+        <span><strong>{{ 'activate.successPrefix' | translate }}</strong> </span>
+        <a (click)="login()" class="alert-link">{{ 'login.signIn' | translate }}</a>.
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        <strong>{{ 'activate.error' | translate }}</strong>
+      </div>
+    </div>
+  </div>
+</div>

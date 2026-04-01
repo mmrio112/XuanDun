@@ -1,0 +1,13 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 社区支持
+    url: https://github.com/utmstack/UTMStack/discussions/categories/q-a
+    about: 适合在讨论区提问、互助和分享经验。
+
+  - name: 🛟 商务支持
+    url: https://support.utmstack.com
+    about: 如果你有商务支持协议，请通过工单联系支持团队。
+
+  - name: 🏙️ 玄盾 企业版
+    url: https://calendar.app.google/SUCGayUduYReUvxM9
+    about: 如需了解玄盾企业版以及我们如何帮助你的团队，请预约销售顾问咨询。

@@ -1,0 +1,131 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{ 'gettingStarted.adminSetup.title' | translate }}</h4>
+</div>
+<div class="container-fluid p-3">
+  <div class="d-flex justify-content-center align-items-center">
+    <span inlineSVG="assets/icons/system/USER_MANAGE.svg" class="svg-icon svg-icon-grey svg-icon-10x"></span>
+  </div>
+  <p class="text-justify font-size-lg mt-3">
+    {{ descriptionKey | translate }}
+  </p>
+  <form [formGroup]="formEmail" class="form mt-3">
+    <div class="form-group">
+      <label class="pb-1 span-small-icon" for="ip">
+        <i
+          [ngClass]="formEmail.get('email').valid?'icon-checkmark-circle text-success'
+                 :'text-danger icon-circle2'"
+          [ngbTooltip]="'validation.required' | translate"
+          class="mr-1"
+          container="body"
+          placement="auto"></i>
+        {{ 'gettingStarted.adminSetup.emailLabel' | translate }}</label>
+      <input [ngClass]="inputClassResolve.resolveClassInput(formEmail.get('email'))"
+             class="border-1 border-grey-600 form-control" formControlName="email"
+             id="ip"
+             name="ip">
+      <app-formcontrol-error [formcontrol]="formEmail.get('email')"></app-formcontrol-error>
+    </div>
+    <ng-container>
+      <div class="form-group" *ngIf="!inSass">
+        <label class="span-small-icon" for="currentPassword">
+          <i
+            [ngClass]="currentPassword!==''?'icon-checkmark-circle text-success'
+                 :'text-danger icon-circle2'"
+            [ngbTooltip]="'validation.required' | translate"
+            class="mr-1"
+            container="body"
+            placement="auto"></i>{{ 'gettingStarted.adminSetup.currentPassword' | translate }}</label>
+        <input #currentPasswordInput="ngModel" [(ngModel)]="currentPassword" class="form-control" id="currentPassword"
+               name="currentPassword"
+               [ngModelOptions]="{standalone:true}"
+               required type="password">
+        <div *ngIf="currentPasswordInput.dirty && currentPasswordInput.invalid">
+          <small *ngIf="currentPasswordInput.errors.required"
+                 class="form-text text-danger">
+            {{ 'validation.required' | translate }}
+          </small>
+        </div>
+        <div *ngIf="currentPasswordInput.dirty && currentPasswordInput.invalid">
+          <small *ngIf="currentPasswordInput.errors.wrongPassword"
+                 class="form-text text-danger">
+            {{ 'validation.wrongPassword' | translate }}
+          </small>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="pb-1 span-small-icon" for="newPassword">
+          <i
+            [ngClass]="newPassword!==''?'icon-checkmark-circle text-success'
+                 :'text-danger icon-circle2'"
+            [ngbTooltip]="'validation.required' | translate"
+            class="mr-1"
+            container="body"
+            placement="auto"></i>
+          {{ 'gettingStarted.adminSetup.newPassword' | translate }}</label>
+        <input #newPasswordInput="ngModel" [(ngModel)]="newPassword" class="form-control mb-2" id="newPassword"
+               maxlength=50
+               [ngModelOptions]="{standalone:true}"
+               minlength=4
+               name="newPassword" required type="password">
+        <div *ngIf="newPasswordInput.dirty && newPasswordInput.invalid" class="mb-2">
+          <small *ngIf="newPasswordInput.errors.required"
+                 class="form-text text-danger">
+            {{ 'validation.required' | translate }}
+          </small>
+          <small *ngIf="newPasswordInput.errors.minlength"
+                 class="form-text text-danger">
+            {{ 'validation.minLength' | translate:{value: 4} }}
+          </small>
+          <small *ngIf="newPasswordInput.errors.maxlength"
+                 class="form-text text-danger">
+            {{ 'validation.maxLength' | translate:{value: 50} }}
+          </small>
+        </div>
+        <app-password-strength-bar [passwordToCheck]="newPassword"></app-password-strength-bar>
+      </div>
+      <div class="form-group">
+        <label class="pb-1 span-small-icon" for="confirmPassword">
+          <i
+            [ngClass]="confirmPassword===newPassword?'icon-checkmark-circle text-success'
+                 :'text-danger icon-circle2'"
+            [ngbTooltip]="'validation.required' | translate"
+            class="mr-1"
+            container="body"
+            placement="auto"></i>
+          {{ 'gettingStarted.adminSetup.confirmPassword' | translate }}</label>
+        <input #confirmPasswordInput="ngModel" [(ngModel)]="confirmPassword" class="form-control" id="confirmPassword"
+               maxlength=50
+               [ngModelOptions]="{standalone:true}"
+               minlength=4
+               name="confirmPassword" required type="password">
+        <div *ngIf="confirmPasswordInput.dirty && confirmPasswordInput.invalid">
+          <small *ngIf="confirmPasswordInput.errors.required"
+                 class="form-text text-danger">
+            {{ 'validation.required' | translate }}
+          </small>
+          <small *ngIf="confirmPasswordInput.errors.minlength"
+                 class="form-text text-danger">
+            {{ 'validation.minLength' | translate:{value: 4} }}
+          </small>
+          <small *ngIf="confirmPasswordInput.errors.maxlength"
+                 class="form-text text-danger">
+            {{ 'validation.maxLength' | translate:{value: 50} }}
+          </small>
+          <small *ngIf="confirmPassword !== newPassword" class="form-text text-danger">
+            {{ 'validation.passwordMismatch' | translate }}
+          </small>
+        </div>
+      </div>
+    </ng-container>
+  </form>
+
+  <div class="button-container d-flex justify-content-end">
+
+      <button (click)="saveAccount()"
+            [disabled]="saving || !isValid()"
+            class="btn utm-button utm-button-primary">
+      <i [ngClass]="saving?'icon-spinner2 spinner':'icon-user'"></i>
+      {{ 'gettingStarted.adminSetup.submit' | translate }}
+    </button>
+  </div>
+</div>

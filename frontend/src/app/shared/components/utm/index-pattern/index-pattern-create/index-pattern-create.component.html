@@ -1,0 +1,105 @@
+<app-utm-modal-header [name]="id ? 'indexPattern.editTitle' : 'indexPattern.createTitle'"></app-utm-modal-header>
+<div class="container-fluid p-3 create-task-container">
+  <div class=" alert alert-info alert-styled-right">
+    {{ 'indexPattern.description' | translate }}
+  </div>
+
+  <div class="regex-step mt-3">
+    <div class="form-group">
+      <label class="pb-1 font-weight-semibold span-small-icon" for="name">
+        {{ 'indexPattern.label' | translate }}
+        <span class="ml-1 text-blue-800 cursor-pointer"
+              [ngbTooltip]="'indexPattern.tooltip' | translate"
+              placement="right"
+              tooltipClass="utm-tooltip-right">
+        <i class="icon-question3"></i>
+        </span>
+      </label>
+      <input (input)="searchMatchingRegex()" [(ngModel)]="regex"
+             class="form-control"
+             id="name"
+             name="">
+    </div>
+    <div *ngIf="indexExist"
+         class="alert alert-warning alert-styled-right mt-3 mb-3
+      alert-dismissible">
+      <span>{{ 'indexPattern.alreadyExists' | translate }}</span>
+    </div>
+    <div class="indexes-container index-pattern mt-2">
+      <div class="table-responsive">
+        <table class="table text-nowrap">
+          <thead>
+          <tr>
+            <th colspan="2">
+              <label *ngIf="regex!=='' && indexes.length===0 && !loading" class="text-danger-800">
+                <i class="icon-cross"></i>&nbsp;
+                {{ 'indexPattern.noMatch' | translate }}
+              </label>
+              <label *ngIf="regex!=='' && indexes.length>0 && !loading" class="text-green-800">
+                <i class="icon-checkmark5"></i>&nbsp;
+                {{ 'indexPattern.matches' | translate:{count: indexes.length} }}&nbsp;
+              </label>
+            </th>
+          </tr>
+          </thead>
+          <tbody *ngIf="indexes && indexes.length>0">
+          <tr *ngFor="let index of indexes">
+            <td>
+              <div class="d-flex justify-content-start align-items-center">
+                <div [ngStyle]="{'background-color':index.health}"
+                     [ngbTooltip]="index.health | indexHealthName"
+                     class="index-health ml-2">
+                </div>
+                <span class="text-blue-800">
+                 {{index.index}}
+               </span>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+          <tbody *ngIf="(indexes.length===0 && !loading)">
+          <tr>
+            <td colspan="5">
+              <app-no-data-found [padding]="'p-2'"></app-no-data-found>
+            </td>
+          </tr>
+          </tbody>
+          <tbody *ngIf="loading">
+          <tr>
+            <td colspan="5">
+              <div class="p-5 d-flex  justify-content-center align-items-center text-blue-800">
+                <app-utm-spinner [height]="'35px'"
+                                 [label]="'common.loadingMatchingIndex' | translate"
+                                 [loading]="loading"
+                                 [width]="'35px'">
+                </app-utm-spinner>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="indexes && indexes.length>0" class="mb-3">
+        <div class="row justify-content-center">
+          <ngb-pagination
+            (pageChange)="loadPage($event)"
+            [(page)]="page"
+            [boundaryLinks]="true"
+            [collectionSize]="totalItems"
+            [maxSize]="5"
+            [pageSize]="itemsPerPage"
+            [rotate]="true"
+            [size]="'sm'"></ngb-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="button-container d-flex justify-content-end mt-3">
+    <button (click)="createIndexPattern()"
+            [disabled]="regex==='' || indexes.length===0 || loading || indexExist"
+            class="btn utm-button utm-button-primary ml-2">
+      <i [ngClass]="creating?'icon-spinner2 spinner':'icon-regexp2'"></i>
+      {{ (id ? 'common.edit' : 'common.create') | translate }} {{ 'indexPattern.label' | translate }}&nbsp;
+    </button>
+  </div>
+</div>
