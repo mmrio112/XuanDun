@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/credentials v1.19.8
 	github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.63.1
 	github.com/aws/aws-sdk-go-v2/service/sts v1.41.6
-	github.com/crowdstrike/gofalcon v0.19.0
+	github.com/crowdstrike/gofalcon v0.20.0
 	github.com/gin-gonic/gin v1.11.0
 	github.com/threatwinds/go-sdk v1.1.15
 	google.golang.org/api v0.267.0
